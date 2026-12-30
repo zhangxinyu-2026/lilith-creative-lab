@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>莉莉丝 SLG 创意实验室 · 一条 UGC 素材的 30 秒拆解与迁移｜张芯语</title>
+<meta name="description" content="从 Whiteout Survival 一条 TikTok UGC 买量素材出发，拆出 3 秒钩子、分屏证据与 30 秒脚本结构，再迁移到莉莉丝《万国觉醒》：含评分模型、A/B 测试台、30 秒分镜与品类趋势。">
+<meta name="theme-color" content="#080B0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23E5483F%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial,sans-serif%27 font-weight=%27800%27 font-size=%2715%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#080B0F; --panel:#0F141A; --panel2:#141A22; --panel3:#19212B;
+  --line:#1E2732; --line2:#2B3746; --text:#EEF2F7; --text2:#B8C4D2; --muted:#778593;
+  --red:#E5483F; --red2:#FF6B5E; --amber:#F2B25C; --green:#3FB68B; --blue:#5B8DEF; --violet:#8B93F8; --ice:#8FD3FF;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --sans:"Inter","Noto Sans SC","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;line-height:1.55;overflow:hidden;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit;font-size:inherit}
+button{color:inherit}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#2A3644;border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+
+.app{height:100vh;display:flex;flex-direction:column;min-width:0}
+.topbar{height:56px;flex:0 0 56px;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--line);background:#0A0E13;position:relative;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;min-width:max-content}
+.brand-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(145deg,#FF6B5E,#C9312A);color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px;box-shadow:0 0 18px rgba(229,72,63,.35)}
+.brand-txt b{display:block;font-size:14px;font-weight:700;letter-spacing:.01em;line-height:1.2}
+.brand-txt span{display:block;font-size:9.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.04em;line-height:1.35}
+.tabs{display:flex;height:100%;align-items:stretch;overflow-x:auto;scrollbar-width:none;margin-left:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:none;color:var(--muted);padding:0 13px;cursor:pointer;white-space:nowrap;position:relative;font-size:13px}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{color:var(--text);font-weight:600}
+.tabs button.on::after{content:"";position:absolute;left:13px;right:13px;bottom:-1px;height:2px;background:var(--red);box-shadow:0 0 10px rgba(229,72,63,.6)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:11px;color:var(--muted);white-space:nowrap}
+.ghost-btn{background:transparent;border:1px solid var(--line2);color:var(--text2);font-size:11.5px;padding:4px 10px;border-radius:5px;cursor:pointer;line-height:1.5;display:inline-flex;align-items:center;gap:4px}
+.ghost-btn:hover{border-color:var(--red);color:var(--red2)}
+
+.main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none;overflow:auto;padding:14px 20px 16px}
+.view.on{display:block}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 14px;min-width:0}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+.card-h h3{margin:0;font-size:12.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.card-h span{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kicker{font-family:var(--mono);font-size:10px;color:var(--red2);letter-spacing:.09em;text-transform:uppercase}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:12px}
+.page-head h1{margin:3px 0 5px;font-size:25px;line-height:1.3;letter-spacing:-.02em;font-weight:800}
+.page-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;border:1px solid var(--line2);color:var(--text2);font-size:10.5px;line-height:1.5;white-space:nowrap}
+.tag.red{color:#FF9A92;border-color:rgba(229,72,63,.55);background:rgba(229,72,63,.1)}
+.tag.amber{color:var(--amber);border-color:rgba(242,178,92,.45);background:rgba(242,178,92,.08)}
+.tag.green{color:var(--green);border-color:rgba(63,182,139,.45);background:rgba(63,182,139,.08)}
+.tag.blue{color:#9DBEFF;border-color:rgba(91,141,239,.45);background:rgba(91,141,239,.08)}
+.btn{background:var(--panel2);border:1px solid var(--line2);border-radius:6px;padding:5px 10px;font-size:11.5px;color:var(--text2);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--red);color:var(--red2)}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.btn.solid:hover{background:#F05A50;color:#fff}
+.note{font-size:10.5px;color:var(--muted);line-height:1.65}
+
+/* ===== view 1 teardown ===== */
+.tear-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:10px}
+.tear-head h1{margin:2px 0 4px;font-size:30px;line-height:1.15;letter-spacing:-.025em;font-weight:900}
+.tear-head h1 span{color:var(--red2)}
+.tear-head p{margin:0;font-size:12px;color:var(--muted)}
+.tear-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tear-grid{display:grid;grid-template-columns:minmax(0,1.64fr) minmax(320px,.88fr);gap:14px;height:calc(100vh - 56px - 30px - 84px);min-height:610px;max-height:750px}
+.player-card{display:flex;flex-direction:column;padding:11px 14px 12px;min-height:0}
+.player-top{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;margin-bottom:8px}
+.player-top .src{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.05em}
+.playctl{display:flex;align-items:center;gap:7px}
+.playctl button{background:var(--red);border:none;color:#fff;border-radius:20px;padding:4px 12px;font-size:11.5px;font-weight:600;cursor:pointer}
+.playctl button:hover{filter:brightness(1.08)}
+.playctl .step{background:var(--panel2);border:1px solid var(--line2);color:var(--text2);border-radius:50%;width:26px;height:26px;padding:0;font-size:12px}
+.playctl .step:hover{border-color:var(--red);color:var(--red2)}
+.player-body{flex:1;min-height:0;display:grid;grid-template-columns:266px minmax(0,1fr);gap:20px}
+.phone{position:relative;width:252px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;align-self:center;justify-self:center;box-shadow:0 0 0 5px #080B0F,0 0 0 6px #273341,0 22px 50px rgba(0,0,0,.65)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover}
+.phone .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,transparent 25%,transparent 70%,rgba(0,0,0,.8) 100%);pointer-events:none}
+.phone-cap{position:absolute;left:12px;right:12px;top:42px;z-index:2;text-align:center}
+.phone-cap b{display:block;font-size:18px;line-height:1.12;font-weight:900;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 0 #000,0 0 16px rgba(0,0,0,.95);text-transform:uppercase}
+.phone-cap span{display:inline-block;margin-top:7px;font-size:9px;font-family:var(--mono);color:#FFE8B5;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:2px 7px;backdrop-filter:blur(4px)}
+.phone-tag{position:absolute;left:11px;top:12px;z-index:2;font-family:var(--mono);font-size:9.5px;color:#fff;background:rgba(229,72,63,.92);border-radius:4px;padding:2px 6px;letter-spacing:.02em}
+.phone-src{position:absolute;right:11px;top:12px;z-index:2;font-family:var(--mono);font-size:8.5px;color:rgba(255,255,255,.75);background:rgba(0,0,0,.45);border-radius:4px;padding:2px 5px}
+.phone-bottom{position:absolute;left:12px;right:12px;bottom:12px;z-index:2}
+.phone-bottom .pb{height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.phone-bottom .pb i{display:block;height:100%;width:0;background:var(--red2);border-radius:3px}
+.phone-bottom .pmeta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;color:rgba(255,255,255,.8);margin-top:5px}
+.seg-detail{display:flex;flex-direction:column;min-width:0;padding:4px 0 2px}
+.seg-eyebrow{font-family:var(--mono);font-size:10.5px;color:var(--red2);letter-spacing:.06em}
+.seg-detail h2{margin:6px 0 5px;font-size:21px;line-height:1.35;letter-spacing:-.015em;font-weight:800}
+.seg-lead{margin:0 0 12px;color:var(--text2);font-size:12.5px;line-height:1.65}
+.kv-list{display:flex;flex-direction:column;gap:7px}
+.kv{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding-top:7px}
+.kv span{font-size:10.5px;color:var(--muted);padding-top:1px}
+.kv p{margin:0;font-size:12px;line-height:1.65;color:var(--text2)}
+.seg-note{margin-top:auto;background:rgba(229,72,63,.08);border-left:3px solid var(--red);border-radius:0 5px 5px 0;padding:8px 10px;font-size:11.5px;color:#F4C7C3;line-height:1.6}
+.timeline{display:flex;gap:4px;margin-top:9px;flex:0 0 auto}
+.tl-item{position:relative;border:1px solid var(--line);background:var(--panel2);border-radius:5px;padding:5px 7px 7px;text-align:left;cursor:pointer;color:var(--text2);overflow:hidden;min-width:0}
+.tl-item:hover{border-color:var(--line2)}
+.tl-item .tt{display:block;font-family:var(--mono);font-size:9px;color:var(--muted);white-space:nowrap}
+.tl-item .tn{display:block;font-size:11px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-item.on{border-color:var(--red);background:rgba(229,72,63,.11);color:#fff}
+.tl-item.on .tt{color:#FFA39B}
+.tl-item .tfill{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);width:0}
+.tear-side{display:grid;grid-template-rows:1.06fr .94fr;gap:14px;min-height:0}
+.funnel-card,.formula-card{padding:12px 14px;display:flex;flex-direction:column;min-height:0}
+.funnel{display:flex;flex-direction:column;gap:4px;margin:2px 0 8px}
+.fstep{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:4px}
+.fstep b{font-family:var(--mono);font-size:22px;line-height:1.1;letter-spacing:-.02em}
+.fstep b small{font-size:10px;color:var(--muted);font-weight:400;margin-left:4px;letter-spacing:0}
+.fstep span{font-size:10.5px;color:var(--muted)}
+.farrow{font-family:var(--mono);font-size:10px;color:var(--red2);line-height:1.1;padding-left:2px}
+.farrow em{font-style:normal;color:var(--text2);font-family:var(--sans);margin-left:6px}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto}
+.mini{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.mini b{display:block;font-family:var(--mono);font-size:15px;line-height:1.3}
+.mini span{display:block;font-size:9.5px;color:var(--muted);line-height:1.4}
+.formula{display:flex;flex-direction:column;gap:5px;flex:1;justify-content:center}
+.frow{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dashed #1A232D}
+.frow:last-child{border-bottom:none}
+.fnum{font-family:var(--mono);font-size:9.5px;color:var(--red2);width:17px;flex:0 0 auto}
+.frow b{font-size:11.5px;width:62px;flex:0 0 auto;font-weight:600}
+.frow span{font-size:11px;color:var(--muted);line-height:1.45}
+.src-line{font-size:9.5px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+
+/* ===== view 2 score ===== */
+.score-grid{display:grid;grid-template-columns:1.5fr .82fr;gap:14px}
+.score-card{padding:14px 16px 10px}
+.score-top{display:flex;align-items:center;gap:18px;margin-bottom:6px}
+.ring{width:94px;height:94px;position:relative;flex:0 0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rbg{fill:none;stroke:#1D2733;stroke-width:9}
+.ring .rfg{fill:none;stroke:var(--red);stroke-width:9;stroke-linecap:round;stroke-dasharray:263.9;stroke-dashoffset:80;transition:stroke-dashoffset .25s}
+.ring .rcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .rcenter b{font-family:var(--mono);font-size:20px;line-height:1}
+.ring .rcenter span{font-size:9px;color:var(--muted);margin-top:2px}
+.st-main .label{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.05em}
+.st-main .total{font-family:var(--mono);font-size:34px;font-weight:600;line-height:1.15;letter-spacing:-.03em}
+.st-main .total small{font-size:11px;color:var(--muted);font-weight:400;letter-spacing:0}
+.grade{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--green);margin-top:1px}
+.grade::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(63,182,139,.7)}
+.st-right{margin-left:auto;display:flex;flex-direction:column;gap:5px;text-align:right}
+.st-right .pair{font-family:var(--mono);font-size:11px;color:var(--text2)}
+.st-right .pair b{color:var(--text)}
+.st-right .pair em{font-style:normal;color:var(--muted);font-size:10px}
+.score-rows{margin-top:4px}
+.score-row{display:grid;grid-template-columns:185px minmax(80px,1fr) 30px 110px 44px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.score-row .nm b{display:block;font-size:11.8px;font-weight:600}
+.score-row .nm span{display:block;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar{height:6px;border-radius:4px;background:#19222D;overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#FF6B5E,#B92F28)}
+.score-row .sc{font-family:var(--mono);font-size:14px;text-align:right}
+.score-row .wt{display:flex;align-items:center;gap:5px}
+.score-row input[type=range]{width:74px;accent-color:var(--red);cursor:pointer;height:3px}
+.score-row .wp{font-family:var(--mono);font-size:9.5px;color:var(--muted);width:29px;text-align:right}
+.score-row .ct{font-family:var(--mono);font-size:10.5px;color:#FF9A92;text-align:right}
+.compare-card{padding:13px 14px;display:flex;flex-direction:column}
+.radar-wrap{display:flex;justify-content:center;align-items:center;flex:1;min-height:198px}
+.radar-wrap svg{width:100%;max-width:285px;height:220px;overflow:visible}
+.cmp-totals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.cmp-totals div{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:11px;color:var(--muted)}
+.cmp-totals b{display:block;font-family:var(--mono);font-size:20px;color:var(--text);line-height:1.25}
+.cmp-totals .new b{color:var(--amber)}
+.cmp-note{font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:8px}
+.iter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.iter{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.iter .ik{font-family:var(--mono);font-size:9.5px;color:var(--red2);letter-spacing:.06em}
+.iter h4{margin:4px 0 4px;font-size:12.5px}
+.iter p{margin:0;font-size:11px;color:var(--muted);line-height:1.65}
+.iter p b{color:var(--text2);font-weight:500}
+
+/* ===== view 3 A/B ===== */
+.mode-switch{display:inline-flex;background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:3px;gap:2px;flex:0 0 auto}
+.mode-switch button{background:none;border:none;border-radius:5px;padding:5px 12px;font-size:11.5px;color:var(--muted);cursor:pointer}
+.mode-switch button:hover{color:var(--text)}
+.mode-switch button.on{background:var(--red);color:#fff;font-weight:600}
+.ab-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.78fr);gap:14px;align-items:start}
+#abList{display:flex;flex-direction:column;gap:10px}
+.hook-card{display:grid;grid-template-columns:34px minmax(0,1fr) 88px;gap:11px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;position:relative;transition:.18s}
+.hook-card:hover{border-color:var(--line2)}
+.hook-card.win{border-color:rgba(229,72,63,.7);background:linear-gradient(90deg,rgba(229,72,63,.12),var(--panel) 48%);box-shadow:0 8px 28px -18px rgba(229,72,63,.55)}
+.rank{font-family:var(--mono);font-size:21px;color:#3D4B5A;font-weight:600;text-align:center}
+.hook-card.win .rank{color:var(--red2)}
+.hk-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px}
+.hk-top .nm{font-size:11px;color:var(--muted)}
+.hk-quote{font-size:14px;font-weight:600;line-height:1.55;color:var(--text);margin-bottom:5px}
+.hk-quote q{quotes:"“" "”"}
+.hk-meta{display:flex;gap:7px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+.hk-meta span b{color:var(--text2);font-weight:500}
+.hk-meta span em{font-style:normal;color:#D1DAE5}
+.hk-total{text-align:right}
+.hk-total b{display:block;font-family:var(--mono);font-size:24px;line-height:1.1;letter-spacing:-.02em}
+.hk-total span{font-size:9.5px;color:var(--muted)}
+.win-tag{display:inline-block;margin-bottom:3px;font-size:9px;color:#fff;background:var(--red);border-radius:3px;padding:1px 5px;letter-spacing:.04em}
+.calc-card{padding:13px 14px}
+.calc-base{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:10.5px;color:var(--muted);line-height:1.55;margin-bottom:8px}
+.calc-base b{color:var(--text2);font-family:var(--mono);font-weight:500}
+.presets{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.preset{background:var(--panel2);border:1px solid var(--line2);border-radius:5px;padding:3px 7px;font-size:10px;color:var(--text2);cursor:pointer}
+.preset:hover,.preset.on{border-color:var(--red);color:#FF9A92}
+.preset.on{background:rgba(229,72,63,.1)}
+.ctl{margin:8px 0}
+.ctl .l{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-bottom:3px}
+.ctl .l b{font-family:var(--mono);color:var(--text2);font-weight:500}
+.ctl input[type=range]{width:100%;accent-color:var(--red);height:3px;cursor:pointer}
+.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.co-box{border:1px solid var(--line);border-radius:7px;padding:8px 9px;background:var(--panel2)}
+.co-box.hot{border-color:rgba(229,72,63,.55);background:rgba(229,72,63,.07)}
+.co-box .ck{font-size:9.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.04em}
+.co-box .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:5px}
+.co-box .row span{font-size:10px;color:var(--muted)}
+.co-box .row b{font-family:var(--mono);font-size:17px;font-weight:600}
+.co-box .row b.acc{color:#FF9A92}
+.co-box .delta{font-size:9.5px;color:var(--green);margin-top:3px;font-family:var(--mono)}
+.verdict-card{margin-top:12px;padding:11px 13px;background:linear-gradient(145deg,rgba(229,72,63,.1),var(--panel) 55%);border-color:rgba(229,72,63,.35)}
+.verdict-card h3{margin:2px 0 4px;font-size:13px}
+.verdict-card p{margin:0;font-size:11.5px;color:var(--text2);line-height:1.65}
+.verdict-card p b{color:var(--text)}
+.ab-plan{margin-top:12px;padding:11px 14px}
+.plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:7px}
+.plan-item{border-left:2px solid var(--line2);padding-left:9px}
+.plan-item b{display:block;font-size:11.5px;color:var(--text);margin-bottom:2px}
+.plan-item b i{font-style:normal;font-family:var(--mono);color:var(--red2);font-size:9.5px;margin-right:4px}
+.plan-item span{display:block;font-size:10.5px;color:var(--muted);line-height:1.55}
+.flow-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.flow-item{border-left:2px solid var(--line2);padding-left:10px}
+.flow-item b{display:block;font-size:11.5px;margin-bottom:2px}
+.flow-item b i{font-style:normal;font-family:var(--mono);color:var(--red2);font-size:9.5px;margin-right:5px}
+.flow-item span{font-size:10.5px;color:var(--muted);line-height:1.6}
+
+/* ===== view 4 script ===== */
+.script-grid{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(310px,.82fr);gap:14px;align-items:stretch}
+.board-card{display:flex;flex-direction:column;padding:12px 14px 11px}
+.board-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;flex:1}
+.sb{background:none;border:none;padding:0;text-align:left;cursor:pointer;color:inherit;min-width:0}
+.frame{position:relative;width:100%;aspect-ratio:9/16;border-radius:8px;overflow:hidden;border:1px solid var(--line2);background:#0B1118;transition:.18s}
+.sb:hover .frame{border-color:#53657A}
+.sb.on .frame{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 12px 24px -12px rgba(229,72,63,.45)}
+.sb .st{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:5px;font-family:var(--mono);font-size:9px;color:var(--muted)}
+.sb .st b{min-width:0;flex:1;color:var(--text2);font-weight:500;font-family:var(--sans);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb .st span{flex:0 0 auto;font-family:var(--mono);font-size:8.5px;white-space:nowrap}
+.sb.on .st b{color:#FF9A92}
+.sb .sn{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:1px}
+.board-foot{display:flex;justify-content:space-between;gap:12px;font-size:9.5px;color:var(--muted);margin-top:9px;border-top:1px solid var(--line);padding-top:7px;line-height:1.55}
+.art{position:absolute;inset:0;overflow:hidden}
+.art .tm{position:absolute;left:7px;top:7px;z-index:4;font-family:var(--mono);font-size:8px;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:1px 4px}
+.art .cap{position:absolute;left:7px;right:7px;bottom:8px;z-index:4;font-size:8px;line-height:1.35;color:#fff;font-weight:600;text-shadow:0 1px 4px #000;text-align:center}
+/* frame 1 alert */
+.art-alert{background:radial-gradient(circle at 50% 28%,rgba(229,72,63,.42),transparent 56%),linear-gradient(180deg,#2A1114 0%,#10090B 100%)}
+.al-warn{position:absolute;top:17%;left:0;right:0;text-align:center;font-size:26px;line-height:1;color:#FF6B5E}
+.al-cd{position:absolute;top:35%;left:0;right:0;text-align:center;font-family:var(--mono);font-size:14px;letter-spacing:.02em;color:#fff}
+.al-sub{position:absolute;top:49%;left:0;right:0;text-align:center;font-size:8px;color:#FFA39B}
+.al-city{position:absolute;left:0;right:0;bottom:0;height:37%;background:linear-gradient(180deg,rgba(20,9,10,0),#1B0B0D 42%,#0B0A0C);clip-path:polygon(0 100%,0 58%,8% 58%,8% 38%,15% 38%,15% 62%,24% 62%,24% 28%,31% 28%,31% 55%,42% 55%,42% 44%,48% 26%,54% 44%,54% 61%,64% 61%,64% 34%,72% 34%,72% 58%,81% 58%,81% 42%,88% 42%,88% 65%,100% 65%,100% 100%)}
+.al-fire{position:absolute;left:50%;bottom:26%;width:26px;height:40px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 80%,#FFD36A 0%,#FF7A3D 42%,transparent 72%);filter:blur(2px);opacity:.85}
+/* frame 2 map */
+.art-map{background:linear-gradient(135deg,#0D2230 0%,#102B2A 55%,#0A141C 100%)}
+.art-map::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;transform:rotate(8deg) scale(1.3)}
+.map-line{position:absolute;height:2px;background:var(--red2);box-shadow:0 0 8px rgba(229,72,63,.8);transform-origin:left center;border-radius:2px}
+.map-line::after{content:"";position:absolute;right:-1px;top:-3px;border-left:6px solid var(--red2);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.map-base{position:absolute;left:50%;top:55%;width:22px;height:22px;border:2px solid #FFCF70;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px rgba(255,207,112,.5);z-index:2}
+.map-chip{position:absolute;left:9px;right:9px;top:22%;z-index:3;background:rgba(6,12,18,.88);border:1px solid rgba(91,141,239,.55);border-radius:7px;padding:5px 7px;font-size:8px;line-height:1.4;color:#D7E6FF}
+.map-chip b{color:#8FB7FF;font-weight:600}
+/* frame 3 upgrade */
+.art-upgrade{background:linear-gradient(180deg,#17202A,#0C1118)}
+.up-row{position:absolute;left:9px;right:9px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,16,22,.9);border:1px solid var(--line2);border-radius:5px;padding:5px 7px;font-size:8px;color:var(--text2)}
+.up-row:nth-of-type(1){top:15%}.up-row:nth-of-type(2){top:34%}.up-row:nth-of-type(3){top:53%;border-color:rgba(242,178,92,.6);background:rgba(242,178,92,.09)}
+.up-row b{font-family:var(--mono);font-size:8px;color:#fff;font-weight:500}
+.up-row.hot b{color:var(--amber)}
+.up-go{position:absolute;left:0;right:0;top:74%;text-align:center;font-family:var(--mono);font-size:8px;color:var(--green)}
+.up-arrow{position:absolute;left:50%;top:43%;transform:translateX(-50%);color:var(--green);font-size:11px}
+/* frame 4 alliance */
+.art-ally{background:linear-gradient(180deg,#101A2C,#0A101B)}
+.ally-top{position:absolute;left:9px;top:15%;font-size:8px;color:var(--muted)}
+.ally-num{position:absolute;left:9px;right:9px;top:24%;text-align:center;font-family:var(--mono);font-size:17px;color:#fff;letter-spacing:-.02em}
+.ally-num i{font-style:normal;color:var(--amber);font-size:11px}
+.ally-bar{position:absolute;left:12px;right:12px;top:40%;height:8px;border-radius:3px;background:#1B2839;overflow:hidden}
+.ally-bar i{display:block;height:100%;width:74%;background:linear-gradient(90deg,#5B8DEF,#F2B25C);border-radius:3px}
+.ally-dots{position:absolute;left:10px;right:10px;top:50%;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.ally-dots i{height:7px;border-radius:2px;background:#36506E;display:block}
+.ally-dots i:nth-child(3n){background:#E5483F}
+.ally-tag{position:absolute;left:9px;right:9px;top:79%;text-align:center;font-size:8px;color:#FFD7A0}
+/* frame 5 burst */
+.art-burst{background:conic-gradient(from 0deg at 50% 44%,#3A1A10,#0C0E13 22%,#3A1A10 42%,#0C0E13 64%,#3A1A10 84%,#0C0E13);}
+.art-burst::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,rgba(255,196,84,.45),transparent 46%)}
+.burst-num{position:absolute;left:0;right:0;top:35%;z-index:2;text-align:center;font-family:var(--mono);font-size:21px;font-weight:600;color:#FFE08A;text-shadow:0 0 18px rgba(255,160,70,.7)}
+.burst-sub{position:absolute;left:0;right:0;top:46%;z-index:2;text-align:center;font-size:8px;color:#FFD1A0}
+.burst-flag{position:absolute;left:9px;right:9px;top:71%;z-index:2;text-align:center;font-size:8px;color:#fff;background:rgba(0,0,0,.45);border-radius:4px;padding:4px 0}
+/* frame 6 end */
+.art-end{background:linear-gradient(180deg,#101C2C 0%,#0C1119 58%,#080B0F 100%)}
+.end-sky{position:absolute;left:0;right:0;top:0;height:56%;background:radial-gradient(ellipse at 50% 90%,rgba(242,178,92,.34),transparent 62%)}
+.end-city{position:absolute;left:0;right:0;bottom:35%;height:22%;background:#1A2A3B;clip-path:polygon(0 100%,0 58%,8% 58%,8% 32%,14% 32%,14% 64%,22% 64%,22% 44%,28% 20%,34% 44%,34% 66%,46% 66%,46% 38%,52% 38%,52% 14%,58% 38%,58% 62%,68% 62%,68% 46%,75% 46%,75% 68%,86% 68%,86% 40%,92% 40%,92% 66%,100% 66%,100% 100%)}
+.end-logo{position:absolute;left:0;right:0;bottom:21%;text-align:center;font-size:19px;font-weight:900;letter-spacing:.04em;color:#fff}
+.end-en{position:absolute;left:0;right:0;bottom:16.5%;text-align:center;font-family:var(--mono);font-size:6.5px;letter-spacing:.12em;color:#F2B25C}
+.end-cta{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);background:var(--red);color:#fff;border-radius:20px;padding:4px 11px;font-size:8px;font-weight:700;white-space:nowrap;box-shadow:0 4px 16px rgba(229,72,63,.45)}
+.script-detail{padding:13px 14px;display:flex;flex-direction:column}
+.sd-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sd-top .bt{font-family:var(--mono);font-size:10px;color:#FF9A92;background:rgba(229,72,63,.1);border:1px solid rgba(229,72,63,.4);border-radius:4px;padding:2px 6px}
+.sd-top .nm{font-size:11px;color:var(--muted)}
+.script-detail h2{margin:8px 0 8px;font-size:19px;line-height:1.4;letter-spacing:-.01em}
+.sd-block{border-top:1px solid var(--line);padding:7px 0 0;margin-top:6px}
+.sd-block span{display:block;font-size:10px;color:var(--muted);margin-bottom:2px}
+.sd-block p{margin:0;font-size:11.8px;line-height:1.65;color:var(--text2)}
+.sd-block.hi p{color:#F4C7C3}
+.sd-nav{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sd-nav .pcount{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.sd-nav .btns{display:flex;gap:6px}
+.script-bot{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.cut15{display:flex;align-items:center;gap:6px;margin:4px 0 7px}
+.cut15 .cstep{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 8px;min-width:0}
+.cut15 .cstep b{display:block;font-family:var(--mono);font-size:10px;color:var(--red2)}
+.cut15 .cstep span{display:block;font-size:10.5px;color:var(--text2);margin-top:1px;line-height:1.4}
+.cut15 .arr{color:var(--muted);font-family:var(--mono);font-size:10px;flex:0 0 auto}
+.loc-row{display:grid;grid-template-columns:50px 1fr;gap:8px;border-top:1px solid var(--line);padding:6px 0;font-size:11px;line-height:1.55}
+.loc-row:first-of-type{border-top:none}
+.loc-row b{color:var(--amber);font-size:10.5px}
+.loc-row span{color:var(--text2)}
+
+/* ===== view 5 trends ===== */
+.trend-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:14px}
+.tr-card{padding:13px 14px;display:flex;flex-direction:column}
+.chart-wrap{flex:1;min-height:206px;display:flex;align-items:center}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text2);white-space:nowrap}
+.lg i{width:8px;height:8px;border-radius:50%;display:block}
+.fam{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.fam-row{display:grid;grid-template-columns:160px 1fr 44px;align-items:center;gap:8px}
+.fam-row .fn{font-size:10.5px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fam-row .fb{height:8px;border-radius:4px;background:#19222D;overflow:hidden}
+.fam-row .fb i{display:block;height:100%;border-radius:4px}
+.fam-row .fv{font-family:var(--mono);font-size:10.5px;color:var(--text2);text-align:right}
+.tr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.tr-stat{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.tr-stat b{display:block;font-family:var(--mono);font-size:14px;line-height:1.25}
+.tr-stat span{font-size:9.5px;color:var(--muted);line-height:1.4;display:block}
+.tbl{width:100%;border-collapse:collapse;font-size:11px}
+.tbl th{text-align:left;color:var(--muted);font-weight:500;font-size:10px;padding:0 6px 6px 0;border-bottom:1px solid var(--line2);white-space:nowrap}
+.tbl td{padding:6px 6px 6px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text2);line-height:1.55}
+.tbl td:first-child{color:var(--text);font-weight:600;width:64px;white-space:nowrap}
+.tbl td:last-child{color:#FFD9D4}
+.games{display:flex;flex-direction:column;gap:6px}
+.game{display:grid;grid-template-columns:86px 78px 1fr;gap:8px;align-items:baseline;border-top:1px solid var(--line);padding-top:6px;font-size:10.8px}
+.game:first-child{border-top:none;padding-top:0}
+.game b{font-size:11px;color:var(--text)}
+.game em{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--amber)}
+.game span{color:var(--muted);line-height:1.5}
+.cross-link{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:11px;padding:8px 10px;border:1px solid rgba(229,72,63,.35);border-radius:7px;background:rgba(229,72,63,.06);font-size:11px;color:var(--text2)}
+.cross-link a{color:var(--red2);white-space:nowrap;font-weight:600}
+.cross-link a:hover{text-decoration:underline}
+.wordbank{margin-top:9px;border-top:1px solid var(--line);padding-top:7px}
+.wordbank .wb-head{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.04em;margin-bottom:5px}
+.wordbank .wb-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.wb-item{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:5px 7px;font-size:10px;color:var(--muted);line-height:1.45}
+.wb-item b{color:var(--text2);font-weight:600}
+.wb-item em{font-style:normal;font-family:var(--mono);color:#FFD7A0;font-size:9.5px;float:right}
+.exec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:7px}
+.exec-item{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+.exec-item b{display:block;font-size:11px;color:var(--text2)}
+.exec-item span{display:block;font-size:10px;color:var(--muted);line-height:1.5;margin-top:1px}
+
+/* dialog */
+dialog{border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--text);padding:0;width:min(600px,calc(100vw - 32px));box-shadow:0 24px 80px rgba(0,0,0,.65)}
+dialog::backdrop{background:rgba(0,0,0,.68);backdrop-filter:blur(3px)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dlg-h h3{margin:0;font-size:14px}
+.dlg-b{padding:13px 16px 15px;font-size:11.5px;color:var(--text2);line-height:1.75;max-height:70vh;overflow:auto}
+.dlg-b p{margin:0 0 7px}
+.dlg-b b{color:var(--text)}
+.dlg-b ol{margin:4px 0 8px;padding-left:18px}
+.dlg-b li{margin-bottom:4px}
+.dlg-b a{color:var(--red2);word-break:break-all}
+.dlg-b .close{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
+.warn-box{background:rgba(242,178,92,.07);border-left:3px solid var(--amber);border-radius:0 5px 5px 0;padding:8px 10px;font-size:10.8px;color:#D9C5A4;line-height:1.65}
+
+/* responsive */
+@media (max-width:1100px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100vh}
+  .topbar{height:auto;flex-wrap:wrap;padding:8px 12px;gap:7px 12px}
+  .tabs{order:3;width:100%;height:38px;margin-left:0}
+  .top-right{font-size:10px;gap:6px}
+  .view{position:static;display:none;padding:12px;overflow:visible}
+  .view.on{display:block}
+  .tear-head,.page-head{align-items:flex-start;flex-direction:column;gap:8px}
+  .tear-tags{justify-content:flex-start}
+  .tear-grid{grid-template-columns:1fr;height:auto;max-height:none}
+  .player-card{min-height:0}
+  .player-top{flex-wrap:wrap;gap:6px}
+  .player-top .src{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .playctl{margin-left:auto}
+  .playctl button{white-space:nowrap}
+  .player-body{grid-template-columns:1fr;gap:12px}
+  .phone{width:192px}
+  .timeline{overflow-x:auto}
+  .tl-item{flex:1 0 80px !important}
+  .tear-side{grid-template-rows:none}
+  .score-grid,.ab-grid,.script-grid,.trend-grid,.script-bot,.iter-grid{grid-template-columns:1fr}
+  .flow-strip,.plan-grid,.exec-grid{grid-template-columns:1fr 1fr}
+  .score-row{grid-template-columns:minmax(100px,1.1fr) minmax(50px,.8fr) 26px 98px 38px;gap:6px}
+  .score-row .nm span{display:none}
+  .board-strip{grid-template-columns:repeat(6,120px);overflow-x:auto;padding-bottom:4px}
+  .mode-switch{align-self:flex-start}
+  .page-head h1{font-size:21px}
+  .tear-head h1{font-size:24px}
+  .fam-row{grid-template-columns:130px 1fr 40px}
+}
+@media (max-width:600px){
+  .brand-txt span{display:none}
+  .top-right .date{display:none}
+  .score-row{grid-template-columns:1fr 28px 92px 36px}
+  .score-row .sbar{display:none}
+  .game{grid-template-columns:78px 68px 1fr}
+  .flow-strip,.plan-grid,.exec-grid{grid-template-columns:1fr}
+  .phone-src{display:none}
+  .phone-cap b{font-size:16px}
+  .top-right .ghost-btn{padding:3px 8px;font-size:10.5px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">L</div>
+      <div class="brand-txt"><b>SLG 创意实验室</b><span>LILITH GAMES · CREATIVE STRATEGY / 30s</span></div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="页面导航">
+      <button type="button" data-view="teardown" class="on">样片拆解</button>
+      <button type="button" data-view="score">评分模型</button>
+      <button type="button" data-view="ab">A/B 测试</button>
+      <button type="button" data-view="script">30s 脚本</button>
+      <button type="button" data-view="trend">趋势与迁移</button>
+    </nav>
+    <div class="top-right">
+      <a class="ghost-btn" href="https://zhangxinyu-2026.github.io/">← 作品集</a>
+      <button type="button" class="ghost-btn" id="srcOpen">来源说明</button>
+      <span class="date">2026.12.30 · 个人创意练习</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ===== View: 样片拆解 ===== -->
+    <section class="view on" id="view-teardown">
+      <div class="tear-head">
+        <div>
+          <div class="kicker">Teardown 01 / 一条跑出来的 SLG UGC 买量素材</div>
+          <h1>“How long will you <span>survive?</span>”</h1>
+          <p>Whiteout Survival（Century Games）· TikTok 9:16 · 真人 face-cam + 实机分屏 UGC · 2026.06 公开案例</p>
+        </div>
+        <div class="tear-tags">
+          <span class="tag red">3s 钩子</span><span class="tag">真人反应</span><span class="tag">实机证据</span><span class="tag">单 CTA</span>
+        </div>
+      </div>
+      <div class="tear-grid">
+        <div class="card player-card">
+          <div class="player-top">
+            <span class="src">REFERENCE AD · 9:16 · 00:30 · 逐段拆解</span>
+            <div class="playctl">
+              <button type="button" id="prevBtn" class="step" aria-label="上一段">‹</button>
+              <button type="button" id="playBtn">▶ 播放拆解</button>
+              <button type="button" id="nextBtn" class="step" aria-label="下一段">›</button>
+            </div>
+          </div>
+          <div class="player-body">
+            <div class="phone">
+              <img src="assets/whiteout-ref.jpg" alt="Whiteout Survival TikTok UGC 素材：上屏真人 face-cam，下屏围栏圈鱼实机画面">
+              <div class="shade"></div>
+              <div class="phone-tag" id="phoneTag">0–2s · 钩子</div>
+              <div class="phone-src">SOURCE: CREATEDBYJACE</div>
+              <div class="phone-cap"><b id="phoneCap">HOW LONG WILL YOU SURVIVE?</b><span id="phoneSub">0–2s · 提问钩子</span></div>
+              <div class="phone-bottom">
+                <div class="pb"><i id="phoneBar"></i></div>
+                <div class="pmeta"><span id="phoneTime">0:00</span><span>/ 0:30</span></div>
+              </div>
+            </div>
+            <div class="seg-detail">
+              <div class="seg-eyebrow"><span id="segIdx">01</span> / 05 · <span id="segTime">0–2s</span> · <span id="segName">钩子</span></div>
+              <h2 id="segTitle">第二人称提问，把“刷到”变成“被挑战”</h2>
+              <p class="seg-lead" id="segLead">不是先讲世界观，而是让观众先在心里作答：你能活多久？</p>
+              <div class="kv-list">
+                <div class="kv"><span>画面</span><p id="segVisual"></p></div>
+                <div class="kv"><span>字幕 / 情绪</span><p id="segText"></p></div>
+                <div class="kv"><span>它在干什么</span><p id="segWhy"></p></div>
+              </div>
+              <div class="seg-note" id="segNote"></div>
+            </div>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+
+        <div class="tear-side">
+          <div class="card funnel-card">
+            <div class="card-h"><h3>公开数据：从播放到转化</h3><span>CreatedByJace · 2026.06</span></div>
+            <div class="funnel">
+              <div class="fstep"><b>617.5K<small>播放</small></b><span>Views · 100%</span></div>
+              <div class="farrow">↓ <em>CTR 2.35%</em></div>
+              <div class="fstep"><b>14.5K<small>点击</small></b><span>Clicks</span></div>
+              <div class="farrow">↓ <em>点击 → 转化 0.87%</em></div>
+              <div class="fstep"><b>126<small>转化</small></b><span>Conversions</span></div>
+            </div>
+            <div class="mini-grid">
+              <div class="mini"><b>2.35%</b><span>点击率 CTR · 公开口径</span></div>
+              <div class="mini"><b>0.87%</b><span>点击 → 转化（126 / 14,500）</span></div>
+              <div class="mini"><b>0.02%</b><span>播放 → 转化（126 / 617,500）</span></div>
+              <div class="mini"><b>4,900</b><span>每 1 次转化需要 ≈ 4,900 次播放</span></div>
+            </div>
+            <div class="src-line">数据与截图：<b>CreatedByJace</b> 公开案例《Whiteout Survival UGC ads》；产品属 Century Games，非莉莉丝投放素材，截图仅作分析评论引用。</div>
+          </div>
+
+          <div class="card formula-card">
+            <div class="card-h"><h3>可复用公式：5 个动作</h3><span>把“看广告”变成“等结果”</span></div>
+            <div class="formula">
+              <div class="frow"><span class="fnum">01</span><b>3 秒钩子</b><span>疑问句 + 第二人称：先让观众心里作答。</span></div>
+              <div class="frow"><span class="fnum">02</span><b>情绪载体</b><span>上屏 face-cam：真实反应，让素材像内容。</span></div>
+              <div class="frow"><span class="fnum">03</span><b>实机证据</b><span>下屏围栏圈鱼 + 资源条：证明“这是真的游戏”。</span></div>
+              <div class="frow"><span class="fnum">04</span><b>回报放大</b><span>升级 → 鱼群/资源规模翻倍：给观众一个值得等的爽点。</span></div>
+              <div class="frow"><span class="fnum">05</span><b>单 CTA</b><span>Play free now：只留一个动作，停止解释。</span></div>
+            </div>
+            <div class="src-line">一句话结论：<b style="color:#FF9A92">先让观众停下 → 再给证据 → 最后只要一个动作</b>。这也是全球创意策略岗每天在素材里找的东西。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== View: 评分模型 ===== -->
+    <section class="view" id="view-score">
+      <div class="page-head">
+        <div>
+          <div class="kicker">Score Model / 素材评分卡</div>
+          <h1>把“感觉不错”拆成 6 个可调权重的分数</h1>
+          <p>拖动权重，看总分怎么变。左：原版 UGC；右：2.0 剧情化版本。分数为个人分析判断，不是平台官方指标。</p>
+        </div>
+        <button type="button" class="btn" id="resetW">恢复默认权重</button>
+      </div>
+      <div class="score-grid">
+        <div class="card score-card">
+          <div class="score-top">
+            <div class="ring">
+              <svg viewBox="0 0 94 94" aria-hidden="true"><circle class="rbg" cx="47" cy="47" r="42"></circle><circle class="rfg" id="ringFg" cx="47" cy="47" r="42"></circle></svg>
+              <div class="rcenter"><b id="ringNum">89.4</b><span>原版总分</span></div>
+            </div>
+            <div class="st-main">
+              <div class="label">WEIGHTED SCORE · 原版 UGC 素材</div>
+              <div class="total"><span id="scoreTotal">89.4</span><small> / 100</small></div>
+              <div class="grade" id="scoreGrade">A · 可复用买量模板</div>
+            </div>
+            <div class="st-right">
+              <div class="pair">权重合计 <b id="wSum">100%</b> <em>自动归一</em></div>
+              <div class="pair">2.0 版本 <b id="sideNew">90.2</b> <em>同权重</em></div>
+              <div class="pair">分差 <b id="sideDiff" style="color:#3FB68B">+0.8</b></div>
+            </div>
+          </div>
+          <div class="score-rows" id="scoreRows"></div>
+          <div class="note" style="margin-top:8px">每项得分 0–100；贡献分 = 得分 ×（该项权重 ÷ 权重合计）。默认权重：钩子 25 / 情绪 20 / 卖点 15 / 静音 15 / 节奏 15 / CTA 10。</div>
+        </div>
+        <div class="card compare-card">
+          <div class="card-h"><h3>原版 vs 2.0 剧情版</h3><span>六维雷达 · 原始得分</span></div>
+          <div class="radar-wrap"><svg id="radarSvg" viewBox="0 0 290 220" role="img" aria-label="原版与 2.0 剧情版六维评分雷达"></svg></div>
+          <div class="cmp-totals">
+            <div><span>原版 UGC</span><b id="cmpOrig">89.4</b></div>
+            <div class="new"><span>2.0 剧情版</span><b id="cmpNew">90.2</b></div>
+          </div>
+          <div class="cmp-note">2.0 不是“全面更强”：<b style="color:#F2B25C">钩子 -4、静音 -8</b>，换来<b style="color:#FF9A92">情绪 +4、节奏 +9</b>。如果只买点击，原版是最稳的基线；如果追转化，剧情化更贴 2026 下半年的素材趋势。</div>
+        </div>
+      </div>
+      <div class="iter-grid">
+        <div class="iter"><div class="ik">ITERATION 01 / 换钩子</div><h4>从“活多久”到“数值反差”</h4><p>把 <b>How long will you survive?</b> 换成 <b>“我生存 300 天，打不过 10 天的小菜鸡？”</b>——用具体天数制造荒诞落差，把钩子从“提问”升级为“冲突”。</p></div>
+        <div class="iter"><div class="ik">ITERATION 02 / 保结构</div><h4>双屏不变，把“操作”改成“演数值”</h4><p>上屏真人反应、下屏实机不变；内容从“教你怎么围鱼”改成<b>“低等级角色被高等级玩家打脸 → 熔炉/战力反击”</b>，让升级成为剧情反转的解法。</p></div>
+        <div class="iter"><div class="ik">ITERATION 03 / 收 CTA</div><h4>前 25 秒都不卖，只留最后 3 秒</h4><p>字幕从“说明”改成“对白”，全程静音可读；<b>CTA 仍只留一个</b>。2.0 的代价是静音可读从 92 掉到 84，所以对白必须更短、更直白。</p></div>
+      </div>
+      <div class="flow-strip">
+        <div class="flow-item"><b><i>STEP 01</i>怎么用</b><span>先给 6 维打分 → 按投放目标调权重 → 去 A/B 测试台选 hook → 再用 30 秒脚本落地。</span></div>
+        <div class="flow-item"><b><i>STEP 02</i>边界</b><span>分数是个人分析判断，不替代真实投放数据；样片属 Century Games，不是莉莉丝素材。</span></div>
+        <div class="flow-item"><b><i>STEP 03</i>下一步</b><span>拿 4 条 hook 各剪 3 秒开头，同预算跑 48 小时，看 CTR、3 秒留存、点击转化三个指标。</span></div>
+      </div>
+    </section>
+
+    <!-- ===== View: A/B 测试 ===== -->
+    <section class="view" id="view-ab">
+      <div class="page-head">
+        <div>
+          <div class="kicker">A/B Lab / 钩子测试台</div>
+          <h1>四个 hook，三种投放目标，谁排第一？</h1>
+          <p>切换目标，权重和排名会变；分数为个人评分（0–100），不是平台预测。四条 hook 均来自附件里的创意练习。</p>
+        </div>
+        <div class="mode-switch" id="modeSwitch">
+          <button type="button" data-mode="click" class="on">点击优先</button>
+          <button type="button" data-mode="conv">转化优先</button>
+          <button type="button" data-mode="global">全球投放</button>
+        </div>
+      </div>
+      <div class="ab-grid">
+        <div id="abList"></div>
+        <div>
+          <div class="card calc-card">
+            <div class="card-h"><h3>情景测算器</h3><span>线性外推 · 仅演示</span></div>
+            <div class="calc-base">基准：<b>CTR 2.35%</b> · <b>点击→转化 0.87%</b>（来自样片公开数据）。调下面的提升幅度，看同样曝光下的点击与转化变化。</div>
+            <div class="presets" id="presets">
+              <button type="button" class="preset on" data-ctr="0" data-cvr="0">无提升</button>
+              <button type="button" class="preset" data-ctr="15" data-cvr="0">A 点击型 +15% CTR</button>
+              <button type="button" class="preset" data-ctr="6" data-cvr="8">B 转化型 +6% CTR / +8% CVR</button>
+              <button type="button" class="preset" data-ctr="8" data-cvr="3">C 折中 +8% / +3%</button>
+            </div>
+            <div class="ctl"><div class="l"><span>日曝光</span><b id="expoLab">100,000</b></div><input type="range" id="expo" min="50000" max="500000" step="10000" value="100000"></div>
+            <div class="ctl"><div class="l"><span>CTR 相对提升</span><b id="ctrLab">+0%</b></div><input type="range" id="ctrLift" min="-20" max="50" step="1" value="0"></div>
+            <div class="ctl"><div class="l"><span>点击→转化 相对提升</span><b id="cvrLab">+0%</b></div><input type="range" id="cvrLift" min="-20" max="50" step="1" value="0"></div>
+            <div class="calc-out">
+              <div class="co-box"><div class="ck">BASELINE · 基准</div><div class="row"><span>日点击</span><b id="baseClicks">2,350</b></div><div class="row"><span>日转化</span><b id="baseConv">20.4</b></div><div class="delta" style="color:var(--muted)">CTR 2.35% · CVR 0.87%</div></div>
+              <div class="co-box hot"><div class="ck">SCENARIO · 调整后</div><div class="row"><span>日点击</span><b class="acc" id="adjClicks">2,350</b></div><div class="row"><span>日转化</span><b class="acc" id="adjConv">20.4</b></div><div class="delta" id="adjDelta">与基准持平</div></div>
+            </div>
+            <div class="note" style="margin-top:8px">算法：基准点击 = 曝光 × 2.35%；调整后点击 = 基准点击 ×（1 + CTR 提升）；调整后转化 = 调整后点击 × 0.87% ×（1 + CVR 提升）。真实投放还受定向、频次、素材衰退影响，本工具不做效果预测。</div>
+          </div>
+          <div class="card verdict-card">
+            <div class="kicker">Verdict / 这个模式怎么读</div>
+            <h3 id="verdictTitle"></h3>
+            <p id="verdictText"></p>
+          </div>
+        </div>
+      </div>
+      <div class="card ab-plan">
+        <div class="card-h"><h3>如果真的要测：把 4 条 hook 做成 4 个同骨架版本</h3><span>先控制变量，再谈胜负</span></div>
+        <div class="plan-grid">
+          <div class="plan-item"><b><i>01</i>同一条素材骨架</b><span>0–6s 只换 hook；6–30s 的实机、字效、CTA 与音效完全一致。</span></div>
+          <div class="plan-item"><b><i>02</i>同一组定向与预算</b><span>同人群、同版位、同预算；每条至少跑到 1,000 次点击再下判断。</span></div>
+          <div class="plan-item"><b><i>03</i>看三个指标</b><span>3 秒留存看钩子，CTR 看点击意愿，点击→转化看“玩法承诺”是否接住。</span></div>
+          <div class="plan-item"><b><i>04</i>读法</b><span>A 冲点击但转化掉了 → 把“哪一招”在 6 秒内说清；B 转化高 → 放大文明组合做系列。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== View: 30s 脚本 ===== -->
+    <section class="view" id="view-script">
+      <div class="page-head">
+        <div>
+          <div class="kicker">Script / 30s 分镜脚本</div>
+          <h1>《万国觉醒》30 秒脚本｜“这座城，今晚谁来守？”</h1>
+          <p>9:16 竖屏 · TikTok / 抖音信息流 · 目标：策略游戏泛用户 → 下载。创意练习，非官方投放稿；点分镜卡看逐段说明。</p>
+        </div>
+        <div class="tear-tags"><span class="tag red">危机 → 方法 → 同盟 → 反打 → CTA</span></div>
+      </div>
+      <div class="script-grid">
+        <div class="card board-card">
+          <div class="board-strip" id="boardStrip"></div>
+          <div class="board-foot"><span>分镜为 CSS 示意，不是实机截图；文案与节奏来自附件《万国觉醒》30 秒脚本。</span><span>9:16 · 00:30</span></div>
+        </div>
+        <div class="card script-detail" id="scriptDetail">
+          <div class="sd-top"><span class="bt" id="sdTime">0–2s</span><span class="nm" id="sdName">危机钩</span></div>
+          <h2 id="sdTitle">凌晨 1 点，3 个联盟同时宣战我</h2>
+          <div class="sd-block"><span>画面</span><p id="sdVisual"></p></div>
+          <div class="sd-block"><span>字幕 / 旁白</span><p id="sdVo"></p></div>
+          <div class="sd-block"><span>音效</span><p id="sdSound"></p></div>
+          <div class="sd-block hi"><span>设计意图</span><p id="sdWhy"></p></div>
+          <div class="sd-nav">
+            <span class="pcount" id="sdCount">01 / 06</span>
+            <div class="btns"><button type="button" class="btn" id="sdPrev">‹ 上一段</button><button type="button" class="btn" id="sdNext">下一段 ›</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="script-bot">
+        <div class="card">
+          <div class="card-h"><h3>15 秒剪辑版</h3><span>同素材二次配速 · 保留“危机 → 反打 → CTA”</span></div>
+          <div class="cut15">
+            <div class="cstep"><b>0–2s</b><span>告警 + 倒计时：你的城市被宣战</span></div>
+            <div class="arr">→</div>
+            <div class="cstep"><b>2–12s</b><span>原 12–25s 高光快剪：30 个兄弟集结 → 反打夺城</span></div>
+            <div class="arr">→</div>
+            <div class="cstep"><b>12–15s</b><span>定格 + 单 CTA：立即开战</span></div>
+          </div>
+          <div class="note">原 30 秒版里的 5–12s“升城墙 / 选文明”在 15 秒版里让位给情绪高光，文明差异点改用画面一闪带过；适合 TikTok / Reels 的短版位。</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>本地化：换符号，不换结构</h3><span>同一套 30 秒骨架 · 三种文化外壳</span></div>
+          <div class="loc-row"><b>欧美</b><span>保留“凌晨 1 点被 3 个联盟宣战”的围城危机与黑色幽默；CTA 用 “Glory Awaits”。</span></div>
+          <div class="loc-row"><b>日版</b><span>把“城墙起火”换成“街头突然出现罗马士兵”的日常反差，降低 SLG 理解门槛。</span></div>
+          <div class="loc-row"><b>中东</b><span>把“30 个兄弟”翻译成家族 / 部落同盟叙事，强调“联盟即兄弟”；文明选择改成本地熟悉的文明符号。</span></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="card-h"><h3>执行清单：真开拍时，先检查这 4 件事</h3><span>竖屏 9:16 · 30 秒 · 信息流</span></div>
+        <div class="exec-grid">
+          <div class="exec-item"><b>前 2 秒出冲突</b><span>告警、倒计时、城墙起火，先给“发生了一件大事”。</span></div>
+          <div class="exec-item"><b>字幕当第二条音轨</b><span>全程保留粗体字幕；静音也能看懂“谁在打、为什么反打”。</span></div>
+          <div class="exec-item"><b>文明差异要看得见</b><span>罗马步兵 / 维京战斧用图标 + 一句字幕，不讲设定。</span></div>
+          <div class="exec-item"><b>只留一个 CTA</b><span>最后 3 秒定格 + “立即开战”，不叠加预约、关注、礼包码。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== View: 趋势与迁移 ===== -->
+    <section class="view" id="view-trend">
+      <div class="page-head">
+        <div>
+          <div class="kicker">Trends &amp; Transfer / 从品类趋势到莉莉丝</div>
+          <h1>玩法实录在退潮，剧情化在涨；然后把它迁移到《万国觉醒》</h1>
+          <p>左：AppGrowing 报告中的 SLG 素材结构变化；右：迁移表与 4 款长期游戏给我的观察底色。</p>
+        </div>
+        <span class="tag amber">报告口径 · 非莉莉丝官方数据</span>
+      </div>
+      <div class="trend-grid">
+        <div class="card tr-card">
+          <div class="card-h"><h3>SLG 买量素材三段趋势</h3><span>v1 → 三段 hooks 归类 · 单位：占比</span></div>
+          <div class="chart-wrap"><div id="trendChart" style="width:100%"></div></div>
+          <div class="legend" id="trendLegend"></div>
+          <div class="note" style="margin-top:7px">数据：AppGrowing《无尽冬日》广告投放素材策略分析报告（近 3 个月，2026-08-05 ~ 2026-11-03）三段抽样，每段 100 条互斥归类。玩法实录 31% → 22% → 14%，剧情短剧 17% → 24% → 31%。</div>
+        </div>
+        <div class="card tr-card">
+          <div class="card-h"><h3>297 条头部素材：创意家族</h3><span>有效样本 n=297 · 按首句钩子归类</span></div>
+          <div class="fam" id="familyBars"></div>
+          <div class="tr-stats">
+            <div class="tr-stat"><b>66 次</b><span>「升级熔炉」热词排名 · 玩法词第 1</span></div>
+            <div class="tr-stat"><b>10→17%</b><span>数值成长三段连涨 · 升级爽感在加码</span></div>
+            <div class="tr-stat"><b>+14pp</b><span>剧情短剧三段增幅 · 收敛期第一增量</span></div>
+          </div>
+          <div class="note" style="margin-top:7px">同一份报告里，熔炉等级承担了“身份符号”的叙事功能；迁移到《万国觉醒》时，这个货币就换成<b style="color:#F2B25C">城池等级 / 战力 / 文明加成</b>。</div>
+          <div class="wordbank">
+            <div class="wb-head">GOLDEN 3s WORDBANK · 近 30 天热词 · 按关联广告数排序</div>
+            <div class="wb-grid">
+              <div class="wb-item"><b>人群喊话</b><em>386 次</em><br>中年人 199 + 中年男人 187</div>
+              <div class="wb-item"><b>玩法词</b><em>142 / 66</em><br>砍树 142 · 升级熔炉 66</div>
+              <div class="wb-item"><b>世界观词</b><em>94 / 89</em><br>零下 70 度 94 · 战力 5000 万 89</div>
+              <div class="wb-item"><b>产品词</b><em>252 次</em><br>无尽冬日 252</div>
+            </div>
+          </div>
+        </div>
+        <div class="card tr-card">
+          <div class="card-h"><h3>从 Whiteout Survival 迁移到《万国觉醒》</h3><span>保留结构，换卖点</span></div>
+          <table class="tbl">
+            <thead><tr><th>变量</th><th>原片 · Whiteout Survival</th><th>迁移 · 万国觉醒</th></tr></thead>
+            <tbody>
+              <tr><td>3s 钩子</td><td>“How long will you survive?”</td><td>“你的城，能撑过今晚吗？” / “我 3 天没上线，回来城没了”</td></tr>
+              <tr><td>分屏</td><td>上屏真人 face-cam；下屏围栏圈鱼</td><td>上屏真人（被盟友语音吵醒）；下屏城建 → 选文明 → 出兵 → 集结</td></tr>
+              <tr><td>卖点翻译</td><td>极寒、熔炉、幸存者 = 别冻死</td><td>文明发育 + 联盟攻防；把“选文明”做成可比较的视觉差异</td></tr>
+              <tr><td>高光</td><td>围栏升级、鱼群和资源规模放大</td><td>20 多支盟友队伍向城下集结、兵力 10K → 30K、反打夺城</td></tr>
+              <tr><td>CTA</td><td>Play free now</td><td>Glory Awaits / 立即开战</td></tr>
+            </tbody>
+          </table>
+          <div class="note" style="margin-top:6px">原片：Century Games 产品；迁移目标：莉莉丝《万国觉醒》。本表是创意练习，不代表莉莉丝官方投放策略。</div>
+        </div>
+        <div class="card tr-card">
+          <div class="card-h"><h3>4 款长期游戏，给我的观察底色</h3><span>均为真实游玩 · 2026.12 确认</span></div>
+          <div class="games">
+            <div class="game"><b>王者荣耀</b><em>2–3 年</em><span>多赛季版本节奏；赛季皮肤、限定返场、KPL 赛事如何把活跃和付费串起来。</span></div>
+            <div class="game"><b>和平精英</b><em>约 7 年</em><span>小学六年级起的赛季手册老玩家；对通行证、军需、IP 联动的更新节奏有直接体感。</span></div>
+            <div class="game"><b>恋与深空</b><em>约 2–3 年</em><span>高二起；主线、卡池与陪伴玩法；关注角色一致性、语音/电话/纪念日的“被回应”设计。</span></div>
+            <div class="game"><b>开心消消乐</b><em>长期碎片</em><span>关卡难度曲线、体力与步数、连消反馈和回流活动；低门槛、一局 2 分钟的可中断设计。</span></div>
+          </div>
+          <div class="cross-link"><span>想看莉莉丝 42 个实习岗怎么筛？</span><a href="https://zhangxinyu-2026.github.io/lilith-intern-review/" target="_blank" rel="noopener">去数据看板 →</a></div>
+        </div>
+      </div>
+      <div class="warn-box" style="margin-top:12px">整个作品集是个人求职创意练习：样片来自 Century Games 产品，迁移目标为莉莉丝《万国觉醒》；所有评分、权重与情景测算均为作者的个人分析框架，不是平台数据，也不代表莉莉丝官方判断。</div>
+    </section>
+  </main>
+</div>
+
+<dialog id="srcDlg">
+  <div class="dlg-h"><h3>来源说明与口径</h3><button type="button" class="close" id="srcClose" aria-label="关闭">×</button></div>
+  <div class="dlg-b">
+    <p><b>这是什么：</b>张芯语针对莉莉丝「全球创意策略实习生」投递做的个人创意练习。用一条公开的 SLG UGC 买量素材做拆解，再迁移到莉莉丝《万国觉醒》的 30 秒脚本。</p>
+    <p><b>样片与数据：</b>CreatedByJace《Whiteout Survival UGC ads》（2026.06，TikTok 9:16）。公开数据：617.5K 播放、14.5K 点击、2.35% CTR、126 次转化；画面截图来自该案例页，仅作分析评论引用并标注来源。</p>
+    <p><b>品类趋势：</b>AppGrowing《无尽冬日》广告投放素材策略分析报告（近 3 个月，检索窗口 2026-08-05 ~ 2026-11-03，有效样本 297 条）；AppGrowing《无尽冬日》近 90 天素材三段演进与创意拆解（2026-06-25 ~ 2026-09-22）。页面中的“三段趋势 / 创意家族 / 热词”均来自上述公开报告口径。</p>
+    <p><b>个人判断：</b>6 维评分、权重、A/B 评分、情景测算的基准提升幅度均为作者个人分析框架，不是平台数据或莉莉丝官方数据；情景测算只做线性算术演示，不做投放效果预测。</p>
+    <p><b>字体与素材：</b>字体加载自 miaoda 镜像；分镜画面为 CSS 示意图；样片截图文件为本地 assets/whiteout-ref.jpg，不依赖外部热链。</p>
+    <ol>
+      <li><a href="https://createdbyjace.com/work/whiteout-survival-ugc-ad/" target="_blank" rel="noopener">CreatedByJace — Whiteout Survival UGC ads</a></li>
+      <li><a href="https://www.tiktok.com/@createdbyjace/video/7652420807943064862" target="_blank" rel="noopener">TikTok @createdbyjace 原视频</a></li>
+      <li><a href="https://page.youcloud.com/s/VMq6E33/" target="_blank" rel="noopener">AppGrowing — 《无尽冬日》广告投放素材策略分析报告</a></li>
+      <li><a href="https://page.youcloud.com/s/4QifwoR/" target="_blank" rel="noopener">AppGrowing — 《无尽冬日》近 90 天素材三段演进</a></li>
+    </ol>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt = n => Number(n).toLocaleString('en-US');
+
+/* ===== data ===== */
+const SEGMENTS = [
+  {t:'0–2s', dur:2, name:'钩子', title:'第二人称提问，把“刷到”变成“被挑战”',
+   lead:'不是先讲世界观，而是让观众先在心里作答：你能活多久？',
+   visual:'上屏真人举起手机、戴耳机夹麦；下屏出现围栏与鱼群的实机画面。',
+   text:'大字：How long will you survive?',
+   why:'第二人称提问 + 具体问题；观众想看到答案，所以停下来。',
+   note:'0–2s 决定这条素材有没有资格被看完。',
+   cap:'HOW LONG WILL YOU SURVIVE?', capSub:'0–2s · 提问钩子'},
+  {t:'2–6s', dur:4, name:'反应', title:'Face-cam 给“真实反应”，粗体字幕保证静音可看',
+   lead:'不靠长口播解释，让表情和字幕同时工作。',
+   visual:'真人皱眉、盯屏；下屏持续操作；粗体字幕全程保留。',
+   text:'无长口播，字幕跟画面走。',
+   why:'真人反应解决“我为什么要看”，静音可读解决“刷视频不开声音”。',
+   note:'TikTok 信息流默认静音；字幕不是装饰，是第二条音轨。',
+   cap:'…WAIT FOR IT', capSub:'face-cam on top · gameplay below'},
+  {t:'6–20s', dur:14, name:'证据', title:'不讲规则，直接演“操作 → 资源变多 → 升级”',
+   lead:'下半屏进入副玩法：拉围栏圈住鱼群，资源条和进度条直接可读。',
+   visual:'围栏成形，鱼群被圈住；资源 / 进度条增长；角色与围栏升级。',
+   text:'画面内数值、进度条直接可读。',
+   why:'用实机画面证明“这是真的游戏”，同时给 SLG 的成长正反馈。',
+   note:'这一段最长，负责把“广告”变成“证据”。',
+   cap:'FENCE → FISH → UPGRADE', capSub:'实机证据 · 资源条可读'},
+  {t:'20–27s', dur:7, name:'爽点', title:'把“努力 → 回报”放大：围栏升级、鱼群与资源规模翻倍',
+   lead:'观众等的就是这一个结果；情绪从紧张切到爽。',
+   visual:'围栏升级完成、鱼群与资源规模放大；真人表情同步放大。',
+   text:'情绪从紧张 → 爽。',
+   why:'先给回报再收 CTA；让观众带着“我也想试一下”的情绪离开。',
+   note:'回报必须可视化：数值、规模、表情，三者同时放大。',
+   cap:'LEVEL UP ↑', capSub:'回报放大 · 爽点兑现'},
+  {t:'27–30s', dur:3, name:'CTA', title:'只留一个 CTA：“Play free now”',
+   lead:'不解释、不跳转；“免费”降低下载门槛。',
+   visual:'回到真人反应，落游戏 logo 与结束卡。',
+   text:'字幕：Play free now',
+   why:'单个动作，停止信息增量；把前 27 秒攒的注意力一次性收口。',
+   note:'单 CTA 比“下载 / 预约 / 关注”三连更不容易流失。',
+   cap:'PLAY FREE NOW', capSub:'single CTA · 免费降低门槛'}
+];
+
+const SCORE_DIMS = [
+  {name:'3 秒钩子', desc:'第二人称提问 / 数值反差', orig:94, v2:90, w:25},
+  {name:'情绪与证据', desc:'face-cam 反应 + 实机画面', orig:88, v2:92, w:20},
+  {name:'卖点翻译', desc:'把 SLG 翻译成一句话', orig:86, v2:90, w:15},
+  {name:'静音可读', desc:'粗体字幕 / 进度条 / 数值', orig:92, v2:84, w:15},
+  {name:'节奏与回报', desc:'操作→资源→升级→爽点', orig:84, v2:93, w:15},
+  {name:'CTA 收口', desc:'单一动作 + 免费降低门槛', orig:90, v2:92, w:10}
+];
+
+const HOOKS = [
+  {id:'orig', tag:'原版', name:'原版提问', quote:'How long will you survive?', scores:{clarity:97,conflict:86,play:84,local:88}, note:'安全基线：3 秒即懂，但冲突弱、缺少数值反差。'},
+  {id:'a', tag:'A · 悬念反转', name:'悬念反转', quote:'凌晨 1 点，3 个联盟同时宣战我，我只用了一招。', scores:{clarity:94,conflict:97,play:82,local:86}, note:'冲突最强，但“哪一招”必须在 6 秒内接住，否则会掉转化。'},
+  {id:'b', tag:'B · 文明对抗', name:'文明对抗', quote:'罗马步兵 vs 维京战斧，同一张地图，谁会赢？', scores:{clarity:89,conflict:88,play:96,local:97}, note:'多文明是《万国觉醒》的差异点；视觉符号跨语言，全球适配最高。'},
+  {id:'c', tag:'C · 天数挑战', name:'天数挑战', quote:'我把一座破城，守了 7 天。', scores:{clarity:93,conflict:80,play:80,local:95}, note:'天数挑战延续性不错，但冲突和玩法关联偏弱，适合系列化而非单条爆点。'}
+];
+const AB_MODES = {
+  click:{label:'点击优先', w:{clarity:35,conflict:35,play:15,local:15}, desc:'钩子与冲突权重最高：先把人拦住。'},
+  conv:{label:'转化优先', w:{clarity:25,conflict:20,play:35,local:20}, desc:'玩法关联权重最高：点进来要能看懂下载理由。'},
+  global:{label:'全球投放', w:{clarity:25,conflict:20,play:25,local:30}, desc:'本土化空间权重最高：换语言不换结构。'}
+};
+
+const SCRIPT = [
+  {t:'0–2s', name:'危机钩', short:'危机钩', title:'凌晨 1 点，3 个联盟同时宣战我',
+   visual:'黑屏弹出游戏告警「⚠ 你的城市被宣战」，倒计时 00:29:58；切到手机特写、城墙起火。',
+   vo:'旁白（低声）：“凌晨 1 点，3 个联盟同时宣战我。”', sound:'警报 + 心跳',
+   why:'危机钩；倒计时把 30 秒广告变成“正在发生”的直播。', art:'alert', time:'00:29:58'},
+  {t:'2–5s', name:'盟友信号', short:'盟友信号', title:'地图拉远，红色行军线三面汇向主城',
+   visual:'地图拉远，红色行军线从三面汇向主城；聊天框弹出盟友消息 “Hold on, we\'re coming.”',
+   vo:'字幕：“盟友说：撑住，我们来了。”', sound:'行军鼓点起',
+   why:'交代 SLG 的「联盟」核心卖点。', art:'map'},
+  {t:'5–12s', name:'升城墙 + 选文明', short:'升城墙', title:'先升城墙，再选文明加成',
+   visual:'快剪：升级城墙 → 训练部队 → 点开文明加成（罗马 / 维京图标亮起）→ 统帅技能。',
+   vo:'字幕：“先升城墙，再选文明加成。” 小字：文明加成示意', sound:'升级 / 点击音效',
+   why:'把「资源 → 升级 → 战力」讲清楚；“选文明”是《万国觉醒》的差异点。', art:'upgrade'},
+  {t:'12–18s', name:'同盟集结', short:'同盟集结', title:'“你有 3 小时，我有 30 个兄弟。”',
+   visual:'地图上 20 多支盟友队伍向城下集结，兵力条 10K → 30K 滚动。',
+   vo:'字幕：“你有 3 小时，我有 30 个兄弟。”', sound:'集结号角 + 鼓点加速',
+   why:'情绪最高点：从孤军到联盟。', art:'ally'},
+  {t:'18–25s', name:'爽点兑现', short:'爽点兑现', title:'城门打开，连本带利拿回来',
+   visual:'城门打开、部队冲出；城墙爆破、敌方旗帜倒下，资源 / 经验 / 战力数字跳出。',
+   vo:'字幕：“昨天丢的城，我连本带利拿回来。”', sound:'爆点音 + 金币声',
+   why:'爽点兑现：用数字 + 画面给结果。', art:'burst'},
+  {t:'25–30s', name:'单 CTA 收口', short:'CTA 收口', title:'定格城市全景 + 立即开战',
+   visual:'定格城市全景 + 《万国觉醒》logo。',
+   vo:'字幕：“万国觉醒——你的文明，你来指挥。立即开战”', sound:'品牌音收尾',
+   why:'单一 CTA，停止解释。', art:'end'}
+];
+
+const TREND = {
+  stages:['S1 起量','S2 放量','S3 收敛'],
+  series:[
+    {name:'剧情逆袭 · 短剧化', color:'#E5483F', vals:[17,24,31]},
+    {name:'玩法实录 · 熔炉/建造', color:'#5B8DEF', vals:[31,22,14]},
+    {name:'数值成长 · 升级爽感', color:'#F2B25C', vals:[10,13,17]},
+    {name:'对比反差 · 广告 vs 实机', color:'#8B93F8', vals:[3,6,10]}
+  ],
+  family:[
+    {name:'玩法实录 · 熔炉生存建造', pct:45.8, color:'#5B8DEF'},
+    {name:'剧情逆袭 · 短剧化', pct:19.9, color:'#E5483F'},
+    {name:'SLG 争霸 · 联盟对抗', pct:9.1, color:'#3FB68B'},
+    {name:'数值成长 · 升级爽感', pct:8.1, color:'#F2B25C'},
+    {name:'直播间起号 · 看播转化', pct:5.1, color:'#8B93F8'},
+    {name:'其余四向 · 抉择/福利/反差/节点', pct:11.4, color:'#647386'}
+  ]
+};
+
+/* ===== tabs ===== */
+function go(v){
+  $$('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.view===v));
+  $$('.view').forEach(s=>s.classList.toggle('on', s.id==='view-'+v));
+  if(v!=='teardown') stopPlay();
+  try{ history.replaceState(null,'','#'+v); }catch(e){}
+}
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+if(location.hash){ const hv=location.hash.slice(1); if(document.getElementById('view-'+hv)) go(hv); }
+
+/* ===== teardown ===== */
+let activeSeg = 0, playing = false, raf = null, vTime = 0, lastTs = 0;
+const playBtn = $('#playBtn');
+
+function renderTimeline(){
+  $('#timeline').innerHTML = SEGMENTS.map((s,i)=>`<button type="button" class="tl-item" data-i="${i}" style="flex:${s.dur}"><span class="tt">${s.t}</span><span class="tn">${s.name}</span><i class="tfill"></i></button>`).join('');
+  $$('#timeline .tl-item').forEach(b=>b.addEventListener('click',()=>{ stopPlay(); vTime=0; selectSeg(+b.dataset.i); }));
+}
+function selectSeg(i){
+  activeSeg = (i+SEGMENTS.length)%SEGMENTS.length;
+  const s = SEGMENTS[activeSeg];
+  $$('#timeline .tl-item').forEach((b,idx)=>b.classList.toggle('on', idx===activeSeg));
+  $('#segIdx').textContent = String(activeSeg+1).padStart(2,'0');
+  $('#segTime').textContent = s.t; $('#segName').textContent = s.name;
+  $('#segTitle').textContent = s.title; $('#segLead').textContent = s.lead;
+  $('#segVisual').textContent = s.visual; $('#segText').textContent = s.text; $('#segWhy').textContent = s.why;
+  $('#segNote').textContent = s.note;
+  $('#phoneTag').textContent = s.t+' · '+s.name;
+  $('#phoneCap').textContent = s.cap; $('#phoneSub').textContent = s.capSub;
+  if(!playing){
+    const starts=[0,2,6,20,27]; const st=starts[activeSeg];
+    $('#phoneBar').style.width = (st/30*100)+'%';
+    $('#phoneTime').textContent = '0:'+String(st).padStart(2,'0');
+    $$('#timeline .tfill').forEach(f=>f.style.width='0');
+  }
+}
+function timeToIndex(t){
+  const starts=[0,2,6,20,27];
+  let idx=0; for(let i=0;i<starts.length;i++){ if(t>=starts[i]) idx=i; }
+  return idx;
+}
+function loop(ts){
+  if(!playing) return;
+  if(!lastTs) lastTs = ts;
+  vTime += (ts-lastTs)/1000*6; // 30s compressed to ~5s
+  lastTs = ts;
+  if(vTime>=30){ vTime=30; }
+  const idx = timeToIndex(vTime);
+  if(idx!==activeSeg) selectSeg(idx);
+  $('#phoneBar').style.width = (vTime/30*100)+'%';
+  $('#phoneTime').textContent = '0:'+String(Math.floor(vTime)).padStart(2,'0');
+  const curFill = document.querySelector(`#timeline .tl-item[data-i="${activeSeg}"] .tfill`);
+  if(curFill){
+    const starts=[0,2,6,20,27,30]; const segStart=starts[activeSeg], segEnd=starts[activeSeg+1];
+    curFill.style.width = Math.max(0,Math.min(100,(vTime-segStart)/(segEnd-segStart)*100))+'%';
+  }
+  if(vTime>=30){ stopPlay(true); return; }
+  raf = requestAnimationFrame(loop);
+}
+function startPlay(){
+  stopPlay();
+  playing = true; lastTs = 0;
+  if(activeSeg===4 && vTime>=30) vTime=0;
+  if(vTime===0) selectSeg(0);
+  $$('#timeline .tfill').forEach(f=>f.style.width='0');
+  playBtn.textContent = '⏸ 暂停';
+  raf = requestAnimationFrame(loop);
+}
+function stopPlay(reset){
+  if(raf) cancelAnimationFrame(raf); raf=null;
+  const was = playing; playing=false;
+  if(playBtn) playBtn.textContent = '▶ 播放拆解';
+  if(reset){ vTime=30; $('#phoneBar').style.width='100%'; $('#phoneTime').textContent='0:30'; $$('#timeline .tfill').forEach(f=>f.style.width='100%'); }
+  if(was && !reset){ /* keep bar as is */ }
+}
+playBtn.addEventListener('click',()=>{ if(playing) stopPlay(); else startPlay(); });
+$('#prevBtn').addEventListener('click',()=>{ stopPlay(); vTime=0; selectSeg(activeSeg-1); });
+$('#nextBtn').addEventListener('click',()=>{ stopPlay(); vTime=0; selectSeg(activeSeg+1); });
+renderTimeline(); selectSeg(0);
+
+/* ===== score model ===== */
+let weights = SCORE_DIMS.map(d=>d.w);
+const ringC = 2*Math.PI*42;
+$('#ringFg').style.strokeDasharray = ringC.toFixed(1);
+
+function weighted(scores, ws){
+  const sum = ws.reduce((a,b)=>a+b,0) || 1;
+  return scores.reduce((a,s,i)=>a + s*ws[i]/sum, 0);
+}
+function gradeOf(v){
+  if(v>=88) return 'A · 可复用买量模板';
+  if(v>=82) return 'B+ · 可投，需局部迭代';
+  if(v>=75) return 'B · 需要重做钩子';
+  return 'C · 建议放弃重写';
+}
+function renderScoreRows(){
+  $('#scoreRows').innerHTML = SCORE_DIMS.map((d,i)=>`
+    <div class="score-row">
+      <div class="nm"><b>0${i+1} ${d.name}</b><span>${d.desc}</span></div>
+      <div class="sbar"><i style="width:${d.orig}%"></i></div>
+      <div class="sc">${d.orig}</div>
+      <div class="wt"><input type="range" min="5" max="40" step="1" value="${d.w}" data-i="${i}" aria-label="${d.name}权重"><span class="wp">${d.w}%</span></div>
+      <div class="ct">+0.0</div>
+    </div>`).join('');
+  $$('#scoreRows input[type=range]').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      weights[+inp.dataset.i] = +inp.value;
+      updateScore();
+    });
+  });
+}
+function updateScore(){
+  const sum = weights.reduce((a,b)=>a+b,0) || 1;
+  const orig = weighted(SCORE_DIMS.map(d=>d.orig), weights);
+  const v2 = weighted(SCORE_DIMS.map(d=>d.v2), weights);
+  $('#scoreTotal').textContent = orig.toFixed(1);
+  $('#ringNum').textContent = orig.toFixed(1);
+  $('#sideNew').textContent = v2.toFixed(1);
+  $('#cmpOrig').textContent = orig.toFixed(1);
+  $('#cmpNew').textContent = v2.toFixed(1);
+  $('#scoreGrade').textContent = gradeOf(orig);
+  const diff = v2-orig;
+  const sd = $('#sideDiff');
+  sd.textContent = (diff>=0?'+':'') + diff.toFixed(1);
+  sd.style.color = diff>=0 ? 'var(--green)' : 'var(--red2)';
+  $('#wSum').textContent = Math.round(sum)+'%';
+  const circ = ringC;
+  $('#ringFg').style.strokeDashoffset = (circ*(1-Math.min(100,orig)/100)).toFixed(1);
+  $$('#scoreRows .score-row').forEach((row,i)=>{
+    row.querySelector('.wp').textContent = Math.round(weights[i]/sum*100)+'%';
+    row.querySelector('.ct').textContent = '+'+(SCORE_DIMS[i].orig*weights[i]/sum).toFixed(1);
+  });
+}
+$('#resetW').addEventListener('click',()=>{
+  weights = SCORE_DIMS.map(d=>d.w);
+  $$('#scoreRows input[type=range]').forEach((inp,i)=>inp.value=weights[i]);
+  updateScore();
+});
+function renderRadar(){
+  const cx=145, cy=112, R=76;
+  const labels=['钩子','情绪','卖点','静音','节奏','CTA'];
+  const ang = i => (-90 + i*60)*Math.PI/180;
+  const pt = (i,r) => [cx+Math.cos(ang(i))*r, cy+Math.sin(ang(i))*r];
+  const poly = (vals, scale=1) => vals.map((v,i)=>pt(i, R*v/100*scale).map(x=>x.toFixed(1)).join(',')).join(' ');
+  const ringPath = (r) => labels.map((_,i)=>pt(i,r).map(x=>x.toFixed(1)).join(',')).join(' ');
+  let s = '';
+  [0.25,0.5,0.75,1].forEach(k=>{
+    s += `<polygon points="${ringPath(R*k)}" fill="${k===1?'rgba(255,255,255,.015)':'none'}" stroke="#223040" stroke-width="1"/>`;
+  });
+  labels.forEach((l,i)=>{
+    const p=pt(i,R); s+=`<line x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="#223040" stroke-width="1"/>`;
+    const lp=pt(i,R+18); const anchor=Math.abs(lp[0]-cx)<2?'middle':(lp[0]>cx?'start':'end');
+    s+=`<text x="${lp[0].toFixed(1)}" y="${(lp[1]+3).toFixed(1)}" fill="#7F8D9D" font-size="10.5" text-anchor="${anchor}" font-family="Inter,Noto Sans SC,sans-serif">${l}</text>`;
+  });
+  const orig = SCORE_DIMS.map(d=>d.orig), v2=SCORE_DIMS.map(d=>d.v2);
+  s += `<polygon points="${poly(orig)}" fill="rgba(229,72,63,.18)" stroke="#FF6B5E" stroke-width="1.8"/>`;
+  s += `<polygon points="${poly(v2)}" fill="rgba(242,178,92,.12)" stroke="#F2B25C" stroke-width="1.8" stroke-dasharray="5 3"/>`;
+  orig.forEach((v,i)=>{ const p=pt(i,R*v/100); s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="#FF6B5E"/>`; });
+  s += `<circle cx="16" cy="208" r="4" fill="#FF6B5E"/><text x="25" y="212" fill="#B8C4D2" font-size="10">原版 UGC</text>`;
+  s += `<circle cx="142" cy="208" r="4" fill="#F2B25C"/><text x="151" y="212" fill="#B8C4D2" font-size="10">2.0 剧情版</text>`;
+  $('#radarSvg').innerHTML = s;
+}
+renderScoreRows(); renderRadar(); updateScore();
+
+/* ===== A/B ===== */
+let abMode='click';
+function hookScore(h, modeKey){
+  const w = AB_MODES[modeKey].w;
+  const s = h.scores;
+  return s.clarity*w.clarity/100 + s.conflict*w.conflict/100 + s.play*w.play/100 + s.local*w.local/100;
+}
+function renderAB(){
+  const mode = AB_MODES[abMode];
+  const arr = HOOKS.map(h=>({...h, total:hookScore(h,abMode)})).sort((a,b)=>b.total-a.total);
+  $('#abList').innerHTML = arr.map((h,i)=>`
+    <div class="hook-card ${i===0?'win':''}">
+      <div class="rank">${i+1}</div>
+      <div>
+        <div class="hk-top"><span class="tag ${h.id==='b'?'blue':h.id==='a'?'red':h.id==='c'?'amber':''}">${h.tag}</span><span class="nm" style="margin-left:auto;font-family:var(--mono);font-size:9.5px">${mode.label}</span></div>
+        <div class="hk-quote"><q>${esc(h.quote)}</q></div>
+        <div class="hk-meta"><span>可懂 <b><em>${h.scores.clarity}</em></b></span><span>冲突 <b><em>${h.scores.conflict}</em></b></span><span>玩法 <b><em>${h.scores.play}</em></b></span><span>全球 <b><em>${h.scores.local}</em></b></span></div>
+        <div class="note" style="margin-top:4px">${esc(h.note)}</div>
+      </div>
+      <div class="hk-total">${i===0?'<div class="win-tag">当前胜出</div>':''}<b>${h.total.toFixed(1)}</b><span>加权分 / 100</span></div>
+    </div>`).join('');
+  const win = arr[0];
+  const winName = win.tag.replace(/^[A-C] · /,'');
+  const texts = {
+    click:`点击优先：<b>${winName}</b> 排第 1。它赢在冲突与钩子，适合先用前 3 秒把人拦住；但“哪一招”必须在 6 秒内接住，否则点击进来了也会掉转化。`,
+    conv:`转化优先：<b>${winName}</b> 排第 1——多文明是《万国觉醒》的差异点，罗马 vs 维京的视觉冲突能直接演出来，和“下载一个可玩文明”的理由更贴。`,
+    global:`全球投放：<b>${winName}</b> 排第 1——罗马 / 维京是跨语言的视觉符号，本地化只换文明组合，不换结构；比“只用了哪一招”更容易被非英语市场秒懂。`
+  };
+  $('#verdictTitle').textContent = mode.label + ' · ' + win.tag.replace(/^[A-C] · /,'') + ' 第 1';
+  $('#verdictText').innerHTML = texts[abMode] + `<br><span class="muted" style="font-size:10.5px">当前权重：${mode.desc}</span>`;
+}
+$$('#modeSwitch button').forEach(b=>b.addEventListener('click',()=>{
+  abMode = b.dataset.mode;
+  $$('#modeSwitch button').forEach(x=>x.classList.toggle('on', x===b));
+  renderAB();
+}));
+renderAB();
+
+/* calculator */
+const BASE_CTR = 0.0235, BASE_CVR = 0.0087;
+function calc(){
+  const expo = +$('#expo').value, ctr = +$('#ctrLift').value, cvr = +$('#cvrLift').value;
+  const baseClicks = expo*BASE_CTR, baseConv = baseClicks*BASE_CVR;
+  const adjClicks = baseClicks*(1+ctr/100), adjConv = adjClicks*BASE_CVR*(1+cvr/100);
+  $('#expoLab').textContent = fmt(expo);
+  $('#ctrLab').textContent = (ctr>=0?'+':'')+ctr+'%';
+  $('#cvrLab').textContent = (cvr>=0?'+':'')+cvr+'%';
+  $('#baseClicks').textContent = fmt(Math.round(baseClicks));
+  $('#baseConv').textContent = baseConv.toFixed(1);
+  $('#adjClicks').textContent = fmt(Math.round(adjClicks));
+  $('#adjConv').textContent = adjConv.toFixed(1);
+  const d = baseConv?((adjConv/baseConv-1)*100):0;
+  const el = $('#adjDelta');
+  el.textContent = Math.abs(d)<0.05 ? '与基准持平' : (d>0?'转化 ':'转化 ')+(d>0?'+':'')+d.toFixed(1)+'%' + (d>0?' ↑':' ↓');
+  el.style.color = d>=0 ? 'var(--green)' : 'var(--red2)';
+}
+['expo','ctrLift','cvrLift'].forEach(id=>$('#'+id).addEventListener('input',()=>{
+  $$('#presets .preset').forEach(p=>p.classList.remove('on'));
+  calc();
+}));
+$$('#presets .preset').forEach(p=>p.addEventListener('click',()=>{
+  $$('#presets .preset').forEach(x=>x.classList.remove('on')); p.classList.add('on');
+  $('#ctrLift').value = p.dataset.ctr; $('#cvrLift').value = p.dataset.cvr; calc();
+}));
+calc();
+
+/* ===== 30s script ===== */
+let activeScript = 0;
+function artHtml(s){
+  const tm = `<span class="tm">${s.t}</span>`;
+  if(s.art==='alert') return `<div class="art art-alert">${tm}<div class="al-warn">⚠</div><div class="al-cd">${s.time}</div><div class="al-sub">3 个联盟 · 同时宣战</div><div class="al-city"></div><div class="al-fire"></div><div class="cap">你的城市被宣战</div></div>`;
+  if(s.art==='map') return `<div class="art art-map">${tm}<div class="map-chip"><b>盟友</b>：Hold on, we're coming.</div><div class="map-line" style="left:14%;top:38%;width:38%;transform:rotate(38deg)"></div><div class="map-line" style="left:86%;top:36%;width:40%;transform:rotate(145deg)"></div><div class="map-line" style="left:50%;top:84%;width:32%;transform:rotate(-80deg)"></div><div class="map-base"></div><div class="cap">盟友说：撑住，我们来了</div></div>`;
+  if(s.art==='upgrade') return `<div class="art art-upgrade">${tm}<div class="up-row"><span>城墙</span><b>Lv.12 → 13</b></div><div class="up-row"><span>兵营</span><b>Lv.09 → 10</b></div><div class="up-row hot"><span>文明加成</span><b>罗马 / 维京</b></div><div class="up-arrow">↑</div><div class="up-go">RESOURCE → POWER</div><div class="cap">先升城墙，再选文明加成</div></div>`;
+  if(s.art==='ally') return `<div class="art art-ally">${tm}<div class="ally-top">兵力条 · 盟友集结</div><div class="ally-num">10K <i>→</i> 30K</div><div class="ally-bar"><i></i></div><div class="ally-dots">${Array.from({length:15}).map(()=>'<i></i>').join('')}</div><div class="ally-tag">你有 3 小时，我有 30 个兄弟</div><div class="cap">20+ 支盟友队伍向城下集结</div></div>`;
+  if(s.art==='burst') return `<div class="art art-burst">${tm}<div class="burst-num">+120K 战力</div><div class="burst-sub">资源 / 经验 / 战力 数字跳出</div><div class="burst-flag">敌方旗帜倒下 · 城墙爆破</div><div class="cap">昨天丢的城，连本带利拿回来</div></div>`;
+  return `<div class="art art-end">${tm}<div class="end-sky"></div><div class="end-city"></div><div class="end-logo">万国觉醒</div><div class="end-en">RISE OF KINGDOMS</div><div class="end-cta">立即开战</div><div class="cap">你的文明，你来指挥</div></div>`;
+}
+function renderBoard(){
+  $('#boardStrip').innerHTML = SCRIPT.map((s,i)=>`<button type="button" class="sb ${i===activeScript?'on':''}" data-i="${i}">${'<div class="frame">'+artHtml(s)+'</div>'}<div class="st"><b>${String(i+1).padStart(2,'0')} ${s.short}</b><span>${s.t}</span></div></button>`).join('');
+  $$('#boardStrip .sb').forEach(b=>b.addEventListener('click',()=>selectScript(+b.dataset.i)));
+  selectScript(activeScript);
+}
+function selectScript(i){
+  activeScript = (i+SCRIPT.length)%SCRIPT.length;
+  const s = SCRIPT[activeScript];
+  $$('#boardStrip .sb').forEach((b,idx)=>b.classList.toggle('on', idx===activeScript));
+  $('#sdTime').textContent = s.t; $('#sdName').textContent = s.name;
+  $('#sdTitle').textContent = s.title;
+  $('#sdVisual').textContent = s.visual;
+  $('#sdVo').textContent = s.vo;
+  $('#sdSound').textContent = s.sound;
+  $('#sdWhy').textContent = s.why;
+  $('#sdCount').textContent = String(activeScript+1).padStart(2,'0')+' / '+String(SCRIPT.length).padStart(2,'0');
+}
+$('#sdPrev').addEventListener('click',()=>selectScript(activeScript-1));
+$('#sdNext').addEventListener('click',()=>selectScript(activeScript+1));
+renderBoard();
+
+/* ===== trends ===== */
+function renderTrend(){
+  const W=560,H=260,l=42,r=18,t=16,b=36;
+  const plotW=W-l-r, plotH=H-t-b;
+  const x = i => l + plotW*(i+0.5)/3;
+  const y = v => t + plotH*(1-v/35);
+  let s = '';
+  [0,10,20,30].forEach(v=>{
+    s += `<line x1="${l}" y1="${y(v).toFixed(1)}" x2="${W-r}" y2="${y(v).toFixed(1)}" stroke="#1E2A37" stroke-width="1" stroke-dasharray="${v===0?'0':'3 4'}"/>`;
+    s += `<text x="${l-8}" y="${(y(v)+3.5).toFixed(1)}" fill="#6F7E8F" font-size="9.5" text-anchor="end" font-family="JetBrains Mono,monospace">${v}%</text>`;
+  });
+  TREND.stages.forEach((st,i)=>{
+    s += `<text x="${x(i).toFixed(1)}" y="${H-12}" fill="#B8C4D2" font-size="10.5" text-anchor="middle">${st}</text>`;
+  });
+  // order: draw blue then red to make red pop
+  const order = [1,0,2,3];
+  order.forEach(idx=>{
+    const se = TREND.series[idx];
+    const pts = se.vals.map((v,i)=>[x(i), y(v)]);
+    s += `<polyline points="${pts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${se.color}" stroke-width="${idx===0?2.8:2}" stroke-linejoin="round" stroke-linecap="round" opacity="${idx===0?1:.9}"/>`;
+    pts.forEach((p,i)=>{
+      s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${idx===0?4:3}" fill="#0B1118" stroke="${se.color}" stroke-width="2"/>`;
+      if(i===0 || i===2){
+        const dy = (idx===0 && i===2) ? -10 : (idx===1 && i===2 ? 14 : -9);
+        const anchor = i===0 ? 'start' : 'end';
+        const dx = i===0 ? 6 : -6;
+        s += `<text x="${(p[0]+dx).toFixed(1)}" y="${(p[1]+dy).toFixed(1)}" fill="${se.color}" font-size="10" font-weight="600" text-anchor="${anchor}" font-family="JetBrains Mono,monospace">${se.vals[i]}%</text>`;
+      }
+    });
+  });
+  $('#trendChart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="SLG 买量素材三段趋势">${s}</svg>`;
+  $('#trendLegend').innerHTML = TREND.series.map(se=>`<span class="lg"><i style="background:${se.color}"></i>${se.name}</span>`).join('');
+  const max = TREND.family[0].pct;
+  $('#familyBars').innerHTML = TREND.family.map(f=>`<div class="fam-row"><span class="fn">${f.name}</span><div class="fb"><i style="width:${f.pct/max*100}%;background:${f.color}"></i></div><span class="fv">${f.pct}%</span></div>`).join('');
+}
+renderTrend();
+
+/* ===== dialog ===== */
+$('#srcOpen').addEventListener('click',()=>$('#srcDlg').showModal());
+$('#srcClose').addEventListener('click',()=>$('#srcDlg').close());
+$('#srcDlg').addEventListener('click',e=>{ if(e.target===$('#srcDlg')) $('#srcDlg').close(); });
+})();
+</script>
+</body>
+</html>
