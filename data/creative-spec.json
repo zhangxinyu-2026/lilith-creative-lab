@@ -1,0 +1,205 @@
+{
+  "project": "莉莉丝 SLG 创意实验室",
+  "owner": "张芯语",
+  "school": "东北师范大学 2024级本科（2028届）· 思想政治教育",
+  "purpose": "莉莉丝游戏 全球创意策略实习生（28届）个人创意练习作品",
+  "updated": "2026-12-30",
+  "disclaimer": "所有评分、权重与情景测算为个人分析框架，不是平台数据，也不代表莉莉丝官方判断。样片为 Century Games 旗下 Whiteout Survival 的公开 UGC 广告，迁移目标为莉莉丝《万国觉醒》。",
+
+  "source_ad": {
+    "title": "How long will you survive?",
+    "product": "Whiteout Survival（无尽冬日）",
+    "publisher": "Century Games",
+    "category": "冰雪末日生存 + SLG",
+    "platform": "TikTok · 9:16",
+    "format": "真人 face-cam（上屏）+ 游戏实机（下屏）分屏 UGC",
+    "creator": "CreatedByJace（TikTok @createdbyjace）",
+    "published": "2026-06",
+    "metrics": {
+      "views": 617500,
+      "clicks": 14500,
+      "conversions": 126,
+      "ctr_pct": 2.35,
+      "click_to_conversion_pct": 0.87,
+      "view_to_conversion_pct": 0.02,
+      "views_per_conversion": 4900,
+      "sources_note": "公开案例页四舍五入口径：617.5K / 14.5K / 2.35% / 126；派生值由前两项计算。"
+    },
+    "sources": [
+      "https://createdbyjace.com/work/whiteout-survival-ugc-ad/",
+      "https://www.tiktok.com/@createdbyjace/video/7652420807943064862"
+    ]
+  },
+
+  "segments": [
+    {
+      "time": "0–2s",
+      "duration_s": 2,
+      "name": "钩子",
+      "intent": "第二人称提问，把“刷到”变成“被挑战”",
+      "visual": "上屏真人举手机、戴耳机夹麦；下屏围栏与鱼群实机",
+      "text": "How long will you survive?",
+      "why": "第二人称提问 + 具体问题；观众想看到答案，所以停下来。"
+    },
+    {
+      "time": "2–6s",
+      "duration_s": 4,
+      "name": "反应",
+      "intent": "Face-cam 给真实反应，粗体字幕保证静音可看",
+      "visual": "真人皱眉盯屏；下屏持续操作",
+      "text": "无长口播，字幕跟画面走",
+      "why": "真人反应解决为什么看；静音可读解决刷视频不开声音。"
+    },
+    {
+      "time": "6–20s",
+      "duration_s": 14,
+      "name": "证据",
+      "intent": "不讲规则，直接演操作 → 资源变多 → 升级",
+      "visual": "下半屏拉围栏圈鱼群；资源条、进度条增长；角色与围栏升级",
+      "text": "画面内数值与进度条可读",
+      "why": "实机画面证明这是真游戏，同时给 SLG 的成长正反馈。"
+    },
+    {
+      "time": "20–27s",
+      "duration_s": 7,
+      "name": "爽点",
+      "intent": "把努力 → 回报放大：围栏升级、鱼群与资源规模翻倍",
+      "visual": "围栏升级完成，鱼群与资源规模放大；真人表情同步放大",
+      "text": "情绪从紧张转向爽",
+      "why": "先给回报再收 CTA，让观众带着“我也想试一下”离开。"
+    },
+    {
+      "time": "27–30s",
+      "duration_s": 3,
+      "name": "CTA",
+      "intent": "只留一个 CTA：Play free now",
+      "visual": "回到真人反应，落游戏 logo 与结束卡",
+      "text": "Play free now",
+      "why": "单个动作，停止信息增量，把前 27 秒攒的注意力一次性收口。"
+    }
+  ],
+
+  "score_model": {
+    "method": "6 维评分 0–100，默认权重合计 100；总分 = Σ 得分 × 权重 ÷ 权重合计；权重可在页面拖动并自动归一。",
+    "dimensions": [
+      {"name": "3 秒钩子", "desc": "第二人称提问 / 数值反差", "orig": 94, "v2": 90, "default_weight": 25},
+      {"name": "情绪与证据", "desc": "face-cam 反应 + 实机画面", "orig": 88, "v2": 92, "default_weight": 20},
+      {"name": "卖点翻译", "desc": "把 SLG 翻译成一句话", "orig": 86, "v2": 90, "default_weight": 15},
+      {"name": "静音可读", "desc": "粗体字幕 / 进度条 / 数值", "orig": 92, "v2": 84, "default_weight": 15},
+      {"name": "节奏与回报", "desc": "操作→资源→升级→爽点", "orig": 84, "v2": 93, "default_weight": 15},
+      {"name": "CTA 收口", "desc": "单一动作 + 免费降低门槛", "orig": 90, "v2": 92, "default_weight": 10}
+    ],
+    "weighted_totals_default": {
+      "original": 89.4,
+      "v2_story": 90.2,
+      "note": "按默认权重计算；四舍五入保留 1 位小数。"
+    }
+  },
+
+  "ab_lab": {
+    "score_fields": ["clarity 可懂", "conflict 冲突", "play 玩法关联", "local 全球适配"],
+    "hooks": [
+      {"id": "orig", "tag": "原版", "quote": "How long will you survive?", "scores": {"clarity": 97, "conflict": 86, "play": 84, "local": 88}, "note": "安全基线：3 秒即懂，但冲突弱、缺少数值反差。"},
+      {"id": "a", "tag": "A · 悬念反转", "quote": "凌晨 1 点，3 个联盟同时宣战我，我只用了一招。", "scores": {"clarity": 94, "conflict": 97, "play": 82, "local": 86}, "note": "冲突最强，但“哪一招”必须在 6 秒内接住。"},
+      {"id": "b", "tag": "B · 文明对抗", "quote": "罗马步兵 vs 维京战斧，同一张地图，谁会赢？", "scores": {"clarity": 89, "conflict": 88, "play": 96, "local": 97}, "note": "多文明是《万国觉醒》的差异点；视觉符号跨语言，全球适配最高。"},
+      {"id": "c", "tag": "C · 天数挑战", "quote": "我把一座破城，守了 7 天。", "scores": {"clarity": 93, "conflict": 80, "play": 80, "local": 95}, "note": "延续性不错，但冲突和玩法关联偏弱。"}
+    ],
+    "modes": {
+      "click": {"label": "点击优先", "weights": {"clarity": 35, "conflict": 35, "play": 15, "local": 15}, "winner": "a"},
+      "conv": {"label": "转化优先", "weights": {"clarity": 25, "conflict": 20, "play": 35, "local": 20}, "winner": "b"},
+      "global": {"label": "全球投放", "weights": {"clarity": 25, "conflict": 20, "play": 25, "local": 30}, "winner": "b"}
+    },
+    "scenario_calculator": {
+      "baseline_ctr_pct": 2.35,
+      "baseline_cvr_pct": 0.87,
+      "formula": "base_clicks = exposure * 2.35%; adj_clicks = base_clicks * (1 + ctr_lift); adj_conv = adj_clicks * 0.87% * (1 + cvr_lift)",
+      "note": "仅作线性算术演示，不代表投放效果预测。"
+    }
+  },
+
+  "script_30s": {
+    "title": "《万国觉醒》30 秒脚本｜“这座城，今晚谁来守？”",
+    "format": "9:16 竖屏 · 30 秒 · 游戏实机 + 真人/语音",
+    "placement": "TikTok / 抖音信息流",
+    "goal": "策略游戏泛用户 → 下载",
+    "tag": "创意练习 · 非官方投放稿",
+    "one_line": "用“被围城”的 30 秒倒计时，把《万国觉醒》的“文明加成 → 城建 → 联盟集结 → 反打”串成一场反转。",
+    "rhythm": "0–3s 危机 / 3–10s 给方法 / 10–18s 拉同盟 / 18–25s 反打兑现 / 25–30s 收口",
+    "segments": [
+      {"time": "0–2s", "name": "危机钩", "visual": "黑屏弹出游戏告警「⚠ 你的城市被宣战」，倒计时 00:29:58；手机特写、城墙起火", "vo": "旁白（低声）：“凌晨 1 点，3 个联盟同时宣战我。”", "sound": "警报 + 心跳", "intent": "危机钩；倒计时把 30 秒广告变成正在发生的直播。"},
+      {"time": "2–5s", "name": "盟友信号", "visual": "地图拉远，红色行军线三面汇向主城；聊天框弹出“Hold on, we're coming.”", "vo": "字幕：“盟友说：撑住，我们来了。”", "sound": "行军鼓点起", "intent": "交代 SLG 的联盟核心卖点。"},
+      {"time": "5–12s", "name": "升城墙 + 选文明", "visual": "快剪：升级城墙 → 训练部队 → 点开文明加成（罗马/维京）→ 统帅技能", "vo": "字幕：“先升城墙，再选文明加成。” 小字：文明加成示意", "sound": "升级 / 点击音效", "intent": "讲清资源→升级→战力；选文明是《万国觉醒》差异点。"},
+      {"time": "12–18s", "name": "同盟集结", "visual": "地图上 20 多支盟友队伍向城下集结，兵力条 10K → 30K 滚动", "vo": "字幕：“你有 3 小时，我有 30 个兄弟。”", "sound": "集结号角 + 鼓点加速", "intent": "情绪最高点：从孤军到联盟。"},
+      {"time": "18–25s", "name": "爽点兑现", "visual": "城门打开、部队冲出；城墙爆破、敌方旗帜倒下，资源/经验/战力数字跳出", "vo": "字幕：“昨天丢的城，我连本带利拿回来。”", "sound": "爆点音 + 金币声", "intent": "爽点兑现：用数字 + 画面给结果。"},
+      {"time": "25–30s", "name": "单 CTA 收口", "visual": "定格城市全景 + 《万国觉醒》logo", "vo": "字幕：“万国觉醒——你的文明，你来指挥。立即开战”", "sound": "品牌音收尾", "intent": "单一 CTA，停止解释。"}
+    ],
+    "cut_15s": [
+      {"time": "0–2s", "content": "告警 + 倒计时：你的城市被宣战"},
+      {"time": "2–12s", "content": "原 12–25s 高光快剪：30 个兄弟集结 → 反打夺城"},
+      {"time": "12–15s", "content": "定格 + 单 CTA：立即开战"}
+    ],
+    "localization": {
+      "欧美": "保留围城危机与黑色幽默；CTA 用 “Glory Awaits”。",
+      "日版": "把城墙起火换成“街头突然出现罗马士兵”的日常反差，降低 SLG 理解门槛。",
+      "中东": "把“30 个兄弟”翻译成家族/部落同盟叙事，强调“联盟即兄弟”。"
+    }
+  },
+
+  "category_trends": {
+    "source": "AppGrowing《无尽冬日》广告投放素材策略分析报告（近 3 个月，2026-08-05 ~ 2026-11-03）",
+    "url": "https://page.youcloud.com/s/VMq6E33/",
+    "sample": "有效样本 297 条，按首句钩子互斥归类；三段抽样每段 100 条。",
+    "hook_migration_pct": {
+      "剧情逆袭·短剧化": [17, 24, 31],
+      "玩法实录·熔炉/建造": [31, 22, 14],
+      "数值成长·升级爽感": [10, 13, 17],
+      "对比反差·广告 vs 实机": [3, 6, 10]
+    },
+    "creative_family_pct": {
+      "玩法实录·熔炉生存建造": 45.8,
+      "剧情逆袭·短剧化": 19.9,
+      "SLG 争霸·联盟对抗": 9.1,
+      "数值成长·升级爽感": 8.1,
+      "直播间起号·看播转化": 5.1,
+      "其余四向·抉择/福利/反差/节点": 11.4
+    },
+    "hot_words_30d": {
+      "中年人": 199,
+      "中年男人": 187,
+      "砍树": 142,
+      "无尽冬日": 252,
+      "零下70度": 94,
+      "战力5000万": 89,
+      "升级熔炉": 66,
+      "全球三亿人": 128
+    },
+    "second_report": {
+      "title": "AppGrowing《无尽冬日》近 90 天素材三段演进与创意拆解（2026-06-25 ~ 2026-09-22）",
+      "url": "https://page.youcloud.com/s/4QifwoR/",
+      "note": "近 90 天 107,094 条在投素材、9:16 占 51.8%、视频 54.1%；本作品集主图表采用 8–11 月报告的 297 条样本与三段 100 条抽样口径。"
+    }
+  },
+
+  "transfer_to_rise_of_kingdoms": [
+    {"variable": "3s 钩子", "origin": "How long will you survive?", "target": "你的城，能撑过今晚吗？ / 我 3 天没上线，回来城没了"},
+    {"variable": "分屏", "origin": "上屏真人 face-cam；下屏围栏圈鱼", "target": "上屏真人（被盟友语音吵醒）；下屏城建 → 选文明 → 出兵 → 集结"},
+    {"variable": "卖点翻译", "origin": "极寒、熔炉、幸存者 = 别冻死", "target": "文明发育 + 联盟攻防；把“选文明”做成可比较的视觉差异"},
+    {"variable": "高光", "origin": "围栏升级、鱼群和资源规模放大", "target": "20 多支盟友队伍向城下集结、兵力 10K → 30K、反打夺城"},
+    {"variable": "CTA", "origin": "Play free now", "target": "Glory Awaits / 立即开战"}
+  ],
+
+  "real_game_experience": [
+    {"game": "王者荣耀", "duration": "2–3 年", "observation": "多赛季版本节奏；赛季皮肤、限定返场、KPL 赛事如何把活跃和付费串起来。"},
+    {"game": "和平精英", "duration": "约 7 年（小学六年级起）", "observation": "赛季手册老玩家；对通行证、军需、IP 联动的更新节奏有直接体感。"},
+    {"game": "恋与深空", "duration": "约 2–3 年（高二起）", "observation": "主线、卡池与陪伴玩法；关注角色一致性、语音/电话/纪念日的“被回应”设计。"},
+    {"game": "开心消消乐", "duration": "长期碎片时间", "observation": "关卡难度曲线、体力与步数、连消反馈和回流活动；低门槛、一局 2 分钟可中断。"}
+  ],
+
+  "frontend": {
+    "entry": "index.html",
+    "style": "深色终端风 · 莉莉丝红 #E5483F · Inter / Noto Sans SC / JetBrains Mono",
+    "tabs": ["样片拆解", "评分模型", "A/B 测试", "30s 脚本", "趋势与迁移"],
+    "assets": ["assets/whiteout-ref.jpg"],
+    "notes": "单文件 HTML + 内联 CSS/JS；图片使用本地相对路径；图表与分镜均为内联 SVG / CSS。"
+  }
+}
